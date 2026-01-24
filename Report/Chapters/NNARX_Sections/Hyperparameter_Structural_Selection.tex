@@ -1,0 +1,128 @@
+To identify the best NNARX model, the process involves exploring combinations of structural and training parameters. Initially, the focus is on selecting key hyperparameters that define the neural network architecture: the number of neurons per hidden layer, the number of hidden layers, and the learning rate. These directly influence the model's capacity to capture nonlinear dynamics and its convergence behavior during training.\\
+
+After establishing suitable values for these primary hyperparameters, attention shifts to the number of lags included in the model, which determines how much past information the network uses to predict the output. Evaluating different configurations across these parameters allows identification of the combination that best approximates the true system behavior while balancing complexity and generalization.
+
+\subsection{Structural Selection Algoritm}
+
+The architectures defined by the number of hidden layers and the number of neurons in each layer, were specifically:  
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{l c c c}
+\hline
+Architecture & Learning rates & Optimizer & Window \\
+\hline
+2 layers (256, 128) & 1e-2, 1e-3, 1e-4 & ADAM, SGD & 5 \\
+3 layers (256, 128, 64) & 1e-2, 1e-3, 1e-4 & ADAM, SGD & 5 \\
+4 layers (256, 128, 64, 32) & 1e-2, 1e-3, 1e-4 & ADAM, SGD & 5 \\
+\hline
+\end{tabular}
+\caption{NNARX hyperparameter search space, including network architectures, learning rates, optimization algorithms, and window sizes.}
+\label{tab:nnarx_search_space}
+\end{table}
+
+The complexity of the architectures increases with the number of layers and neurons, allowing for a richer representation of the system dynamics but also increasing the risk of overfitting, this is why new layers have less neurons.\\
+
+For each architecture, three learning rates were evaluated: 0.01, 0.001, and 0.0001.\\
+
+The number of lags for both inputs and outputs was initially set to 5 during this phase of hyperparameter selection, which seems reasonable to capture the system dynamics without introducing excessive complexity.\\
+
+For this algorithm, a total of 18 configurations were evaluated (3 architectures x 3 learning rates x 2 optimizers).
+
+\subsection{Structural Selection Results}
+
+\begin{figure}[ht!]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Images/NNARX_Images/image_1A.png}
+        \caption{SGD optimization}
+        \label{fig:figure1A}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Images/NNARX_Images/image_1B.png}
+        \caption{ADAM optimization}
+        \label{fig:figure1B}
+    \end{subfigure}
+    \hfill
+\end{figure}
+
+Any architecture was trained for 10 epochs, and the validation loss (which reflects the model's generalization performance) was recorded at each epoch to monitor performance over time.
+
+As we can see in the following table and in Figure \Ref{fig:figure1A} and \Ref{fig:figure1B} the best model configutions are the following:
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{l c c c}
+\hline
+Architecture & Hidden layers & Learning rate & Optimizer \\
+\hline
+2 layers & 256, 128 & 0.001 & Adam \\
+3 layers & 256, 128, 64 & 0.001 & Adam \\
+4 layers & 256, 128, 64, 32 & 0.001 & Adam \\
+\hline
+\end{tabular}
+\caption{Best NNARX architectures, including hidden layer configuration, learning rate, and optimization algorithm.}
+\label{tab:nnarx_architectures}
+\end{table}
+
+The configurations mentioned above consistently demonstrated lower validation losses compared to other combinations, indicating their superior ability to generalize from the training data to unseen data.
+
+\subsection{Window Selection Algorithm}
+
+After identifying the best dominant hyperparameter configurations, the next step involved selecting the best number of system states (lags) to include in the NNARX model.\\
+
+The considered lag configurations were 3, 5, and 10 for both inputs and outputs. These values were chosen to explore short-term strong dependecies or more extended histories dependecies.\\
+
+The three best model configurations identified in the previous section were retrained using each of the lag settings. The training process was consistent with the earlier phase, ensuring comparability of results.
+
+\subsection{Window Selection Results}
+
+The results are shown in Figure \Ref{fig:figure5}.
+
+\begin{figure}[ht!]
+    \centering
+    \begin{subfigure}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Images/NNARX_Images/image_2A.png}
+        \caption{Window = 3}
+        \label{fig:window3}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Images/NNARX_Images/image_2B.png}
+        \caption{Window = 5}
+        \label{fig:window5}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Images/NNARX_Images/image_2C.png}
+        \caption{Window = 10}
+        \label{fig:window10}
+    \end{subfigure}
+    \caption{Validation loss for NNARX configurations over epochs for different window sizes.}
+    \label{fig:figure5}
+\end{figure}
+
+Overall, the model with 2 layers and a learning rate of 0.001 seems to achieve the lowest validation loss when using any possible window size. However, computing the tests on the test set, 5 lags achieved the lowest test loss across all the models, as shown in Table \Ref{tab:test_mse_all_configs}.
+
+\begin{table}[ht!]
+    \centering
+    \begin{tabular}{l c c c}
+        \hline
+        Window Size & Config 2 Lay & Config 3 Lay & Config 4 Lay \\
+        \hline
+        3  & 0.007188 & 0.006785 & 0.007822 \\
+        5  & 0.004655 & 0.004943 & 0.006216 \\
+        10 & 0.006831 & 0.007364 & 0.007463 \\
+        \hline
+    \end{tabular}
+    \caption{Test MSE for different NNARX configurations across multiple window sizes.}
+    \label{tab:test_mse_all_configs}
+\end{table}
+
+As we can see from Table \Ref{tab:test_mse_all_configs}, the window hyperparameter is not a dominant factor in the model performance compared to the architecture and learning rate.

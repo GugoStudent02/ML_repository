@@ -1,0 +1,312 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2025.11.12)  24 JAN 2026 14:45
+entering extended mode
+ restricted \write18 enabled.
+ file:line:error style messages enabled.
+ %&-line parsing enabled.
+**/home/emanuele/Documenti/Universita/mlvm/ML_repository/Report/report.tex
+(/home/emanuele/Documenti/Universita/mlvm/ML_repository/Report/report.tex
+LaTeX2e <2021-11-15> patch level 1
+L3 programming layer <2022-01-21> (/usr/share/texlive/texmf-dist/tex/latex/base/report.cls
+Document Class: report 2021/10/04 v1.4n Standard LaTeX document class
+(/usr/share/texlive/texmf-dist/tex/latex/base/size12.clo
+File: size12.clo 2021/10/04 v1.4n Standard LaTeX file (size option)
+)
+\c@part=\count185
+\c@chapter=\count186
+\c@section=\count187
+\c@subsection=\count188
+\c@subsubsection=\count189
+\c@paragraph=\count190
+\c@subparagraph=\count191
+\c@figure=\count192
+\c@table=\count193
+\abovecaptionskip=\skip47
+\belowcaptionskip=\skip48
+\bibindent=\dimen138
+) (/usr/share/texlive/texmf-dist/tex/generic/babel/babel.sty
+Package: babel 2022/01/26 3.70 The Babel package
+\babel@savecnt=\count194
+\U@D=\dimen139
+\l@unhyphenated=\language35
+ (/usr/share/texlive/texmf-dist/tex/generic/babel/txtbabel.def)
+\bbl@readstream=\read2
+\bbl@dirlevel=\count195
+ (/usr/share/texlive/texmf-dist/tex/generic/babel-english/english.ldf
+Language: english 2017/06/06 v3.3r English support from the babel system
+Package babel Info: Hyphen rules for 'british' set to \l@english
+(babel)             (\language0). Reported on input line 82.
+Package babel Info: Hyphen rules for 'UKenglish' set to \l@english
+(babel)             (\language0). Reported on input line 83.
+Package babel Info: Hyphen rules for 'canadian' set to \l@english
+(babel)             (\language0). Reported on input line 102.
+Package babel Info: Hyphen rules for 'australian' set to \l@english
+(babel)             (\language0). Reported on input line 105.
+Package babel Info: Hyphen rules for 'newzealand' set to \l@english
+(babel)             (\language0). Reported on input line 108.
+)) (/usr/share/texlive/texmf-dist/tex/latex/base/inputenc.sty
+Package: inputenc 2021/02/14 v1.3d Input encoding file
+\inpenc@prehook=\toks16
+\inpenc@posthook=\toks17
+) (/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+Package: graphicx 2021/09/16 v1.2d Enhanced LaTeX Graphics (DPC,SPQR)
+ (/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty
+Package: keyval 2014/10/28 v1.15 key=value parser (DPC)
+\KV@toks@=\toks18
+) (/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+Package: graphics 2021/03/04 v1.4d Standard LaTeX Graphics (DPC,SPQR)
+ (/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty
+Package: trig 2021/08/11 v1.11 sin cos tan (DPC)
+) (/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: pdftex.def on input line 107.
+ (/usr/share/texlive/texmf-dist/tex/latex/graphics-def/pdftex.def
+File: pdftex.def 2020/10/05 v1.2a Graphics/color driver for pdftex
+))
+\Gin@req@height=\dimen140
+\Gin@req@width=\dimen141
+) (/usr/share/texlive/texmf-dist/tex/latex/titling/titling.sty
+Package: titling 2009/09/04 v2.1d maketitle typesetting
+\thanksmarkwidth=\skip49
+\thanksmargin=\skip50
+\droptitle=\skip51
+) (/usr/share/texlive/texmf-dist/tex/latex/caption/caption.sty
+Package: caption 2020/10/26 v3.5g Customizing captions (AR)
+ (/usr/share/texlive/texmf-dist/tex/latex/caption/caption3.sty
+Package: caption3 2020/10/21 v2.2e caption3 kernel (AR)
+\captionmargin=\dimen142
+\captionmargin@=\dimen143
+\captionwidth=\dimen144
+\caption@tempdima=\dimen145
+\caption@indent=\dimen146
+\caption@parindent=\dimen147
+\caption@hangindent=\dimen148
+Package caption Info: Standard document class detected.
+)
+\c@caption@flags=\count196
+\c@continuedfloat=\count197
+) (/usr/share/texlive/texmf-dist/tex/latex/caption/subcaption.sty
+Package: subcaption 2020/10/07 v1.3j Sub-captions (AR)
+\c@subfigure=\count198
+\c@subtable=\count199
+) (/usr/share/texlive/texmf-dist/tex/latex/titlesec/titlesec.sty
+Package: titlesec 2021/07/05 v2.14 Sectioning titles
+\ttl@box=\box50
+\beforetitleunit=\skip52
+\aftertitleunit=\skip53
+\ttl@plus=\dimen149
+\ttl@minus=\dimen150
+\ttl@toksa=\toks19
+\titlewidth=\dimen151
+\titlewidthlast=\dimen152
+\titlewidthfirst=\dimen153
+) (/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
+File: l3backend-pdftex.def 2022-01-12 L3 backend support: PDF output (pdfTeX)
+\l__color_backend_stack_int=\count266
+\l__pdf_internal_box=\box51
+) (./report.aux)
+\openout1 = `report.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 31.
+LaTeX Font Info:    ... okay on input line 31.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 31.
+LaTeX Font Info:    ... okay on input line 31.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 31.
+LaTeX Font Info:    ... okay on input line 31.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 31.
+LaTeX Font Info:    ... okay on input line 31.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 31.
+LaTeX Font Info:    ... okay on input line 31.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 31.
+LaTeX Font Info:    ... okay on input line 31.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 31.
+LaTeX Font Info:    ... okay on input line 31.
+ (/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+\scratchcounter=\count267
+\scratchdimen=\dimen154
+\scratchbox=\box52
+\nofMPsegments=\count268
+\nofMParguments=\count269
+\everyMPshowfont=\toks20
+\MPscratchCnt=\count270
+\MPscratchDim=\dimen155
+\MPnumerator=\count271
+\makeMPintoPDFobject=\count272
+\everyMPtoPDFconversion=\toks21
+) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 485.
+ (/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
+File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Live
+))
+Package caption Info: Begin \AtBeginDocument code.
+Package caption Info: End \AtBeginDocument code.
+<Images/polito.jpg, id=1, 863.225pt x 863.225pt>
+File: Images/polito.jpg Graphic file (type jpg)
+<use Images/polito.jpg>
+Package pdftex.def Info: Images/polito.jpg  used on input line 39.
+(pdftex.def)             Requested size: 195.0pt x 194.99437pt.
+ [1
+
+{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map} <./Images/polito.jpg>] (./report.toc
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <12> on input line 4.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <8> on input line 4.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <6> on input line 4.
+)
+\tf@toc=\write3
+\openout3 = `report.toc'.
+
+ [1
+
+] (./Chapters/Dataset.tex
+Chapter 1.
+
+Underfull \hbox (badness 10000) in paragraph at lines 3--4
+
+ []
+
+) (./Chapters/NNARX.tex [2
+
+]
+Chapter 2.
+(./Chapters/NNARX_Sections/Introduction.tex) (./Chapters/NNARX_Sections/Hyperparameter_Structural_Selection.tex
+Underfull \hbox (badness 10000) in paragraph at lines 1--2
+
+ []
+
+[3
+
+]
+Underfull \hbox (badness 10000) in paragraph at lines 24--25
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 26--27
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 28--29
+
+ []
+
+[4]
+<Images/NNARX_Images/image_1A.png, id=27, 866.23625pt x 549.05125pt>
+File: Images/NNARX_Images/image_1A.png Graphic file (type png)
+<use Images/NNARX_Images/image_1A.png>
+Package pdftex.def Info: Images/NNARX_Images/image_1A.png  used on input line 38.
+(pdftex.def)             Requested size: 175.49881pt x 111.23253pt.
+<Images/NNARX_Images/image_1B.png, id=28, 866.23625pt x 549.05125pt>
+File: Images/NNARX_Images/image_1B.png Graphic file (type png)
+<use Images/NNARX_Images/image_1B.png>
+Package pdftex.def Info: Images/NNARX_Images/image_1B.png  used on input line 45.
+(pdftex.def)             Requested size: 175.49881pt x 111.23253pt.
+
+Underfull \hbox (badness 10000) in paragraph at lines 75--76
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 77--78
+
+ []
+
+[5 <./Images/NNARX_Images/image_1A.png (PNG copy)> <./Images/NNARX_Images/image_1B.png (PNG copy)>]
+<Images/NNARX_Images/image_2A.png, id=33, 595.22375pt x 456.70625pt>
+File: Images/NNARX_Images/image_2A.png Graphic file (type png)
+<use Images/NNARX_Images/image_2A.png>
+Package pdftex.def Info: Images/NNARX_Images/image_2A.png  used on input line 89.
+(pdftex.def)             Requested size: 124.80286pt x 95.75783pt.
+<Images/NNARX_Images/image_2B.png, id=34, 586.19pt x 456.70625pt>
+File: Images/NNARX_Images/image_2B.png Graphic file (type png)
+<use Images/NNARX_Images/image_2B.png>
+Package pdftex.def Info: Images/NNARX_Images/image_2B.png  used on input line 96.
+(pdftex.def)             Requested size: 124.80286pt x 97.2352pt.
+<Images/NNARX_Images/image_2C.png, id=35, 586.19pt x 456.70625pt>
+File: Images/NNARX_Images/image_2C.png Graphic file (type png)
+<use Images/NNARX_Images/image_2C.png>
+Package pdftex.def Info: Images/NNARX_Images/image_2C.png  used on input line 103.
+(pdftex.def)             Requested size: 124.80286pt x 97.2352pt.
+) (./Chapters/NNARX_Sections/Overall_Performance_Evaluation.tex [6 <./Images/NNARX_Images/image_2A.png (PNG copy)> <./Images/NNARX_Images/image_2B.png (PNG copy)> <./Images/NNARX_Images/image_2C.png (PNG copy)>]
+<Images/NNARX_Images/image_3.png, id=40, 1494.58376pt x 992.70876pt>
+File: Images/NNARX_Images/image_3.png Graphic file (type png)
+<use Images/NNARX_Images/image_3.png>
+Package pdftex.def Info: Images/NNARX_Images/image_3.png  used on input line 26.
+(pdftex.def)             Requested size: 390.0pt x 259.03734pt.
+ [7] [8 <./Images/NNARX_Images/image_3.png (PNG copy)>])) (./Chapters/RNN.tex [9]
+Chapter 3.
+(./Chapters/RNN_Sections/Introduction.tex
+Underfull \hbox (badness 10000) in paragraph at lines 8--9
+
+ []
+
+) [10
+
+] (./Chapters/RNN_Sections/Hyperparameter_Structural_Selection.tex
+Overfull \hbox (0.35706pt too wide) in paragraph at lines 5--6
+\OT1/cmr/m/n/12 The al-go-rithm sys-tem-at-i-cally eval-u-ates a range of hy-per-pa-ram-e-ters and struc-
+ []
+
+[11]
+<Images/RNN_Images/image_1A.png, id=58, 1193.45876pt x 592.2125pt>
+File: Images/RNN_Images/image_1A.png Graphic file (type png)
+<use Images/RNN_Images/image_1A.png>
+Package pdftex.def Info: Images/RNN_Images/image_1A.png  used on input line 30.
+(pdftex.def)             Requested size: 272.99881pt x 135.46501pt.
+<Images/RNN_Images/image_1B.png, id=59, 1194.4625pt x 592.2125pt>
+File: Images/RNN_Images/image_1B.png Graphic file (type png)
+<use Images/RNN_Images/image_1B.png>
+Package pdftex.def Info: Images/RNN_Images/image_1B.png  used on input line 35.
+(pdftex.def)             Requested size: 272.99881pt x 135.34755pt.
+<Images/RNN_Images/image_1C.png, id=60, 1194.4625pt x 592.2125pt>
+File: Images/RNN_Images/image_1C.png Graphic file (type png)
+<use Images/RNN_Images/image_1C.png>
+Package pdftex.def Info: Images/RNN_Images/image_1C.png  used on input line 40.
+(pdftex.def)             Requested size: 272.99881pt x 135.34755pt.
+) [12 <./Images/RNN_Images/image_1A.png (PNG copy)> <./Images/RNN_Images/image_1B.png (PNG copy)> <./Images/RNN_Images/image_1C.png (PNG copy)>]
+Underfull \hbox (badness 10000) in paragraph at lines 13--14
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 15--16
+
+ []
+
+) (./Chapters/LTSM.tex [13]
+Chapter 4.
+(./Chapters/LTSM_Sections/Introduction.tex
+Underfull \hbox (badness 10000) in paragraph at lines 33--34
+
+ []
+
+[14
+
+]) (./Chapters/LTSM_Sections/Hyperparameter_Structural_Selection.tex [15]
+<Images/LTSM_Images/image_1.png, id=74, 875.27pt x 549.05125pt>
+File: Images/LTSM_Images/image_1.png Graphic file (type png)
+<use Images/LTSM_Images/image_1.png>
+Package pdftex.def Info: Images/LTSM_Images/image_1.png  used on input line 38.
+(pdftex.def)             Requested size: 350.99762pt x 220.17792pt.
+) (./Chapters/LTSM_Sections/Overall_Performance_Evaluation.tex)) [16] [17 <./Images/LTSM_Images/image_1.png (PNG copy)>] [18] (./report.aux) ) 
+Here is how much of TeX's memory you used:
+ 4171 strings out of 479574
+ 75527 string characters out of 5877219
+ 383438 words of memory out of 5000000
+ 22109 multiletter control sequences out of 15000+600000
+ 475815 words of font info for 50 fonts, out of 8000000 for 9000
+ 395 hyphenation exceptions out of 8191
+ 55i,10n,63p,1118b,472s stack positions out of 5000i,500n,10000p,200000b,80000s
+</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt12.pfb>
+Output written on report.pdf (19 pages, 1696707 bytes).
+PDF statistics:
+ 124 PDF objects out of 1000 (max. 8388607)
+ 72 compressed objects within 1 object stream
+ 0 named destinations out of 1000 (max. 500000)
+ 56 words of extra memory for PDF output out of 10000 (max. 10000000)
+

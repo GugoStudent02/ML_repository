@@ -1,0 +1,70 @@
+\documentclass[a4paper,12pt]{report}
+\usepackage[english]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx} % Per il logo
+\usepackage{titling}  % Per personalizzare il frontespizio
+\usepackage{caption}
+\usepackage{subcaption} 
+\setlength{\parindent}{0pt}
+
+%Formattazione titoli capitoli
+\usepackage{titlesec}
+\titleformat{\chapter}[hang]
+    {\normalfont\LARGE\bfseries}    % stile
+    {\thechapter.}                  % ettichetta con solo numero chapter senza scitta
+    {10pt}                          % spazio tra ettichetta e titolo
+    {}                              
+
+\titlespacing*{\chapter}{0pt}{-40pt}{20pt}  
+%spazi: {a sinistra}{sopra}{sotto}
+
+
+% Impostazioni generali per il documento
+\setlength{\droptitle}{-5cm} % Sposta verso l'alto il titolo
+\title{\textbf{Titolo della Relazione}\\[1ex] \large Nome del Laboratorio}
+\author{\normalsize Nome e Cognome\\
+        Matricola: 123456}
+\date{\normalsize Data: \today}
+
+
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    {\LARGE\textbf{Politecnico di Torino}}\\[0.5cm]
+    {\large Department of Electronics and Telecommunications}\\[0.3cm]
+    {\large Master’s degree in Mechatronic Engineering}\\[0.5cm]
+
+    \includegraphics[width=0.5\textwidth]{Images/polito.jpg}\\[0.5cm]
+
+    
+    {\LARGE\textbf{Project Report}}\\[0.5cm]
+    {\large Machine Learning for Computer Vision and Multimedia}\\[1.5cm]
+    
+    %siete liberi di cambiare titolo a vostro piacimento
+    {\Huge\textbf{NN-Based System Identification for Nonlinear Dynamics}}\\[1.5cm]
+    
+    \begin{flushleft}
+        \large
+        \textbf{Project Code 5}\\
+        Emanuele Gugole - s346220\\
+        Tommaso Andina - s346208\\[0.5cm]
+        
+        \textbf{Date:} \today
+    \end{flushleft}
+\end{titlepage}
+
+%indice
+\tableofcontents
+\newpage
+
+\input{Chapters/Dataset.tex}
+
+\input{Chapters/NNARX.tex}
+
+\input{Chapters/RNN.tex}
+
+\input{Chapters/LTSM.tex}
+
+\end{document}

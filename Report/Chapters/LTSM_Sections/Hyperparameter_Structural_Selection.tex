@@ -1,0 +1,84 @@
+The architecture and training hyperparameters of the LSTM model were selected through a systematic grid-based exploration. The objective of this procedure was not to identify a strictly optimal configuration, but rather to assess the sensitivity of the model performance to key architectural and training choices and to identify a robust and well-performing region of the hyperparameter space.
+
+\subsection{Configuration Selection Algorithm}
+
+The inspection focused on four primary dimensions: the size of the hidden state, the depth of the recurrent network, the learning rate of the optimizer and the length of the input sequence window. The hidden state dimension was varied to control the representational capacity of the LSTM, while the number of stacked recurrent layers was increased to evaluate the effect of model depth on temporal feature extraction. The learning rate was explored across multiple orders of magnitude to balance convergence speed and training stability. In parallel, different input window lengths were evaluated to analyze how much past information is required to accurately predict the current output.
+
+A first evaluation grid was defined as repoted in Table \Ref{tab:lstm_search_space}.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{l c c}
+\hline
+Architecture (LSTM) & Learning rates & Window size \\
+\hline
+1 layer (32 units)   & $10^{-2}, 10^{-3}, 10^{-4}$ & 10, 20, 30 \\
+1 layer (64 units)   & $10^{-2}, 10^{-3}, 10^{-4}$ & 10, 20, 30 \\
+1 layer (128 units)  & $10^{-2}, 10^{-3}, 10^{-4}$ & 10, 20, 30 \\
+2 layers (32 units)  & $10^{-2}, 10^{-3}, 10^{-4}$ & 10, 20, 30 \\
+2 layers (64 units)  & $10^{-2}, 10^{-3}, 10^{-4}$ & 10, 20, 30 \\
+2 layers (128 units) & $10^{-2}, 10^{-3}, 10^{-4}$ & 10, 20, 30 \\
+3 layers (32 units)  & $10^{-2}, 10^{-3}, 10^{-4}$ & 10, 20, 30 \\
+3 layers (64 units)  & $10^{-2}, 10^{-3}, 10^{-4}$ & 10, 20, 30 \\
+3 layers (128 units) & $10^{-2}, 10^{-3}, 10^{-4}$ & 10, 20, 30 \\
+\hline
+\end{tabular}
+\caption{LSTM hyperparameter search space, including network depth, hidden state size, learning rates, and input window lengths.}
+\label{tab:lstm_search_space}
+\end{table}
+
+For each combination of hyperparameters, a new LSTM model was instantiated and trained for 10 epochs using the ADAM optimizer, with a dropout rate of 0.2 and batch size of 128. Validation performance was monitored at each epoch, and the final validation loss was used as a criterion for comparing different configurations. In total 81 models are analyzed.
+
+\subsection{Configuration Selection Results}
+
+The results of the hyperparameter exploration are summarized in Figure \Ref{fig:lstm_hyperparam_tuning}, which displays the training and validation loss curves for the top six configurations based on final validation loss. The selected configurations demonstrated consistent convergence behavior and satisfactory generalization performance.
+
+\begin{figure}[ht!]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Images/LTSM_Images/image_1.png}
+    \caption{Validation loss curves for the top six LSTM configurations based on final validation loss.}
+    \label{fig:lstm_hyperparam_tuning}
+\end{figure}
+
+Analyzing the top five configurations (reported in Table \Ref{tab:lstm_top_results}), it is evident that a single-layer LSTM with varying hidden state sizes and learning rates consistently outperformed deeper architectures.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{l c c c c c}
+\hline
+Rank & Layers & Hidden size & Learning rate & Window & Val. loss \\
+\hline
+1  & 1 & 64  & $10^{-2}$ & 20 & 0.000110 \\
+2  & 1 & 128 & $10^{-2}$ & 10 & 0.000113 \\
+3  & 1 & 32  & $10^{-2}$ & 30 & 0.000113 \\
+4  & 1 & 32  & $10^{-2}$ & 20 & 0.000118 \\
+5  & 1 & 32  & $10^{-2}$ & 10 & 0.000138 \\
+\hline
+\end{tabular}
+\caption{Top-performing LSTM configurations ranked by final validation loss.}
+\label{tab:lstm_top_results}
+\end{table}
+
+\subsection{Final Model Selection}
+
+Based on the comprehensive hyperparameter exploration, five LSTM configurations were selected for final evaluation on the test set, reported in Table \Ref{tab:lstm_top_results_final}.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{l c c c c c}
+\hline
+Rank & Layers & Hidden size & Learning rate & Window & Val. loss \\
+\hline
+1 & 1 & 32  & $10^{-2}$ & 30 & 0.000427 \\
+2 & 1 & 128 & $10^{-2}$ & 10 & 0.000467 \\
+3 & 1 & 32  & $10^{-2}$ & 20 & 0.000549 \\
+4 & 1 & 32  & $10^{-2}$ & 10 & 0.000688 \\
+5 & 1 & 64  & $10^{-2}$ & 20 & 0.001466 \\
+\hline
+\end{tabular}
+\caption{Top-performing LSTM configurations ranked by final test loss.}
+\label{tab:lstm_top_results_final}
+\end{table}
+
+
+

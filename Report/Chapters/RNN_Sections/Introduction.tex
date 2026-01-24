@@ -1,0 +1,20 @@
+\textbf{Simple Recurrent Neural Networks (RNNs)} are a class of neural networks designed to model \textbf{sequential data} by maintaining a hidden state that captures information from previous time steps. Unlike feedforward networks, which treat each input independently, RNNs incorporate temporal dependencies. Mathematically, a simple RNN updates its hidden state $h_t$ and output $y_t$ at each time step $t$ as:
+
+\[
+h_t = \phi(W_{xh} x_t + W_{hh} h_{t-1} + b_h), \quad
+y_t = W_{hy} h_t + b_y
+\]
+
+where \(x_t\) is the input at time \(t\), \(W_{xh}\), \(W_{hh}\), and \(W_{hy}\) are weight matrices, \(b_h\) and \(b_y\) are bias vectors, and \(\phi\) is a nonlinear activation function (e.g., tanh or ReLU).\\
+
+In a standard simple RNN hidden blocks in each layer have the same size.
+
+\subsection*{Data Loader Organization}
+
+The input and output data consist of time series with multiple features, where each time step contains six values. To train the RNNs, the continuous input is divided into \textbf{overlapping sequences} of fixed length, called windows. Each sequence contains consecutive time steps of the input, arranged in chronological order from the earliest to the latest within the window. The corresponding target for each sequence is the output at the time step immediately following the window. 
+
+During batching, multiple sequences are grouped together, forming a three-dimensional tensor with dimensions corresponding to the batch size, the sequence length, and the number of input features. Each sequence in the batch maintains \textbf{its own internal hidden state} as it is processed through the RNN. Before training, both inputs and outputs are normalized using the statistics computed from the training set. The data is split into training, validation, and test sets, with sequences kept independent to prevent information leakage across batches. This organization ensures that the RNN can learn temporal dependencies effectively while allowing efficient parallel computation.
+
+\subsection{Optimization Algorithms}
+
+The optimization algorithm used for training the models is \textbf{ADAM}, since we have seen that it makes the training converging faster than SGD. Although it has been demonstrated, outside of this report, that ADAM leads to worse generalization performance compared to SGD when the computational power for training is much more than what is in our case, in our experiments ADAM consistently outperformed SGD in both convergence speed and final validation accuracy. Therefore, we opted to use ADAM for all our RNN training tasks.

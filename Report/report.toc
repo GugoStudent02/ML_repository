@@ -1,0 +1,32 @@
+\babel@toc {english}{}\relax 
+\contentsline {chapter}{\numberline {1}Dataset Description}{2}{}%
+\contentsline {chapter}{\numberline {2}NNARX Model}{3}{}%
+\contentsline {section}{\numberline {2.1}Introduction}{3}{}%
+\contentsline {subsection}{\numberline {2.1.1}Optimization Algorithms}{3}{}%
+\contentsline {subsection}{\numberline {2.1.2}Data Loaders Organization}{3}{}%
+\contentsline {section}{\numberline {2.2}Hyperparameter \& Structural Selection}{4}{}%
+\contentsline {subsection}{\numberline {2.2.1}Structural Selection Algoritm}{4}{}%
+\contentsline {subsection}{\numberline {2.2.2}Structural Selection Results}{5}{}%
+\contentsline {subsection}{\numberline {2.2.3}Window Selection Algorithm}{5}{}%
+\contentsline {subsection}{\numberline {2.2.4}Window Selection Results}{6}{}%
+\contentsline {section}{\numberline {2.3}Overall Performance Evaluation}{7}{}%
+\contentsline {subsection}{\numberline {2.3.1}Training time}{7}{}%
+\contentsline {subsection}{\numberline {2.3.2}Simulation accuracy}{7}{}%
+\contentsline {subsection}{\numberline {2.3.3}Model complexity}{9}{}%
+\contentsline {section}{\numberline {2.4}Conclusion}{9}{}%
+\contentsline {chapter}{\numberline {3}Simple RNN Model}{10}{}%
+\contentsline {section}{\numberline {3.1}Introduction}{10}{}%
+\contentsline {subsection}{\numberline {3.1.1}Optimization Algorithms}{11}{}%
+\contentsline {section}{\numberline {3.2}Hyperparameter \& Structural Selection}{11}{}%
+\contentsline {subsection}{\numberline {3.2.1}Structure Selection Algorithm}{11}{}%
+\contentsline {subsection}{\numberline {3.2.2}Structure Selection Results}{11}{}%
+\contentsline {section}{\numberline {3.3}Conclusions}{13}{}%
+\contentsline {chapter}{\numberline {4}LTSM RNN Model}{14}{}%
+\contentsline {section}{\numberline {4.1}Introduction}{14}{}%
+\contentsline {subsection}{\numberline {4.1.1}Data Loaders Organization}{15}{}%
+\contentsline {section}{\numberline {4.2}Hyperparameter \& Structural Selection}{15}{}%
+\contentsline {subsection}{\numberline {4.2.1}Configuration Selection Algorithm}{15}{}%
+\contentsline {subsection}{\numberline {4.2.2}Configuration Selection Results}{16}{}%
+\contentsline {subsection}{\numberline {4.2.3}Final Model Selection}{16}{}%
+\contentsline {section}{\numberline {4.3}Overall Performance Evaluation}{17}{}%
+\contentsline {section}{\numberline {4.4}Conclusion}{17}{}%

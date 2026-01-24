@@ -1,0 +1,47 @@
+The purpose of this procedure is to perform a systematic hyperparameter and structural selection for a recurrent neural network model by evaluating multiple configurations and comparing their training and validation performance. The selection process is implemented as an exhaustive grid search over architectural and optimization parameters.
+
+\subsection{Structure Selection Algorithm}
+
+The algorithm systematically evaluates a range of hyperparameters and structural choices for the RNN model as reported in the Table \Ref{tab:rnn_search_space}. For each combination of these parameters, a new model instance is initialized and trained using 10 epochs and a window of length 5. The validation losses are recorded for each configuration, enabling a comparative analysis of model performance across different settings.
+
+\begin{table}[ht!]
+\centering
+\begin{tabular}{c c c}
+\hline
+Number of layers & Hidden units per layer & Learning rates \\
+\hline
+1 & 64, 128, 256 & $10^{-2},\,10^{-3}$ \\
+2 & 64, 128, 256 & $10^{-2},\,10^{-3}$ \\
+3 & 64, 128, 256 & $10^{-2},\,10^{-3}$ \\
+\hline
+\end{tabular}
+\caption{Hyperparameter search space for the RNN model, reporting the tested number of recurrent layers, hidden units per layer, and learning rates.}
+\label{tab:rnn_search_space}
+\end{table}
+
+\subsection{Structure Selection Results}
+
+The results of the hyperparameter and structural selection process are shown in Figure \Ref{fig:rnn_hyperparameter_selection}, which illustrates the validation losses for each configuration tested. The configurations are grouped by the number of layers, with different colors representing varying hidden unit sizes and learning rates.
+
+\begin{figure}[ht!]
+    \centering
+    \begin{subfigure}[b]{0.7\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Images/RNN_Images/image_1A.png}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.7\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Images/RNN_Images/image_1B.png}
+    \end{subfigure}
+    \vfill
+    \begin{subfigure}[b]{0.7\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Images/RNN_Images/image_1C.png}
+    \end{subfigure}
+    \vfill
+    \caption{RNN model validation losses for different structural configurations.}
+    \label{fig:rnn_hyperparameter_selection}
+\end{figure}
+
+It is evident that the more the network is complex (i.e., more layers and hidden units), the lower the validation loss achieved. The main problem is that the simple RNN architecture is not efficient in capturing dependencies, leading to suboptimal performance even with increased complexity if compared to NNARX models. Therefore, the final selected configuration for the RNN model consists of 3 layers with 256 hidden which has a total number of parameters equal to 332,294 with a validation loss of just 0.0677 and a training time of 42.39 seconds.

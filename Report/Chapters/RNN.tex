@@ -1,0 +1,17 @@
+\chapter{Simple RNN Model}
+
+\section{Introduction}
+
+\input{Chapters/RNN_Sections/Introduction.tex}
+
+\section{Hyperparameter \& Structural Selection}
+
+\input{Chapters/RNN_Sections/Hyperparameter_Structural_Selection.tex}
+
+\section{Conclusions}
+
+Since the comparison with the NNARX models, it is evident that the simple RNN architecture is not efficient in capturing dependencies, leading to suboptimal performance even with increased complexity. The final selected configuration for the RNN model consists of 3 layers with 256 hidden units, resulting in a total number of parameters equal to 332,294, a validation loss of 0.0677, and a training time of 42.39 seconds.\\
+
+The same model after a training of 50 epochs and a window size of 5 achieved a test loss of 0.0142 after 224.78 seconds and with a window size of 10 achieved a test loss of 0.0110 after 366.60 seconds.\\
+
+However, despite these efforts, the RNN model still underperforms compared to the NNARX models, indicating that more advanced architectures or techniques may be necessary to achieve better results in this context, making more evaluations on this model not worthy.
