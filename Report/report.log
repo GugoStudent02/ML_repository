@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2025.11.12)  24 JAN 2026 14:45
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2025.11.12)  26 JAN 2026 12:03
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -288,25 +288,44 @@ Underfull \hbox (badness 10000) in paragraph at lines 33--34
 [14
 
 ]) (./Chapters/LTSM_Sections/Hyperparameter_Structural_Selection.tex [15]
-<Images/LTSM_Images/image_1.png, id=74, 875.27pt x 549.05125pt>
-File: Images/LTSM_Images/image_1.png Graphic file (type png)
-<use Images/LTSM_Images/image_1.png>
-Package pdftex.def Info: Images/LTSM_Images/image_1.png  used on input line 38.
-(pdftex.def)             Requested size: 350.99762pt x 220.17792pt.
-) (./Chapters/LTSM_Sections/Overall_Performance_Evaluation.tex)) [16] [17 <./Images/LTSM_Images/image_1.png (PNG copy)>] [18] (./report.aux) ) 
+Underfull \hbox (badness 10000) in paragraph at lines 30--31
+
+ []
+
+[16]) (./Chapters/LTSM_Sections/Overall_Performance_Evaluation.tex [17]
+Underfull \hbox (badness 10000) in paragraph at lines 33--34
+
+ []
+
+<Images/LTSM_Images/image_1_sgd.png, id=80, 1494.58376pt x 992.70876pt>
+File: Images/LTSM_Images/image_1_sgd.png Graphic file (type png)
+<use Images/LTSM_Images/image_1_sgd.png>
+Package pdftex.def Info: Images/LTSM_Images/image_1_sgd.png  used on input line 41.
+(pdftex.def)             Requested size: 390.0pt x 259.03734pt.
+<Images/LTSM_Images/image_1_adam.png, id=81, 1494.58376pt x 992.70876pt>
+File: Images/LTSM_Images/image_1_adam.png Graphic file (type png)
+<use Images/LTSM_Images/image_1_adam.png>
+Package pdftex.def Info: Images/LTSM_Images/image_1_adam.png  used on input line 48.
+(pdftex.def)             Requested size: 390.0pt x 259.03734pt.
+
+Underfull \hbox (badness 10000) in paragraph at lines 65--66
+
+ []
+
+) [18]) [19] [20 <./Images/LTSM_Images/image_1_sgd.png (PNG copy)> <./Images/LTSM_Images/image_1_adam.png (PNG copy)>] (./report.aux) ) 
 Here is how much of TeX's memory you used:
- 4171 strings out of 479574
- 75527 string characters out of 5877219
- 383438 words of memory out of 5000000
- 22109 multiletter control sequences out of 15000+600000
+ 4182 strings out of 479574
+ 75879 string characters out of 5877219
+ 384480 words of memory out of 5000000
+ 22119 multiletter control sequences out of 15000+600000
  475815 words of font info for 50 fonts, out of 8000000 for 9000
  395 hyphenation exceptions out of 8191
  55i,10n,63p,1118b,472s stack positions out of 5000i,500n,10000p,200000b,80000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt12.pfb>
-Output written on report.pdf (19 pages, 1696707 bytes).
+Output written on report.pdf (21 pages, 2503445 bytes).
 PDF statistics:
- 124 PDF objects out of 1000 (max. 8388607)
- 72 compressed objects within 1 object stream
+ 131 PDF objects out of 1000 (max. 8388607)
+ 76 compressed objects within 1 object stream
  0 named destinations out of 1000 (max. 500000)
- 56 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 61 words of extra memory for PDF output out of 10000 (max. 10000000)
 

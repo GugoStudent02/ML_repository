@@ -1,0 +1,76 @@
+In this section, we evaluate the performance of the top LTSM models for each algorithm based on three key criteria: simulation accuracy, training time, and model complexity. The number of epochs for training is fixed at 20 for all configurations to ensure a fair comparison, since the amount of data is huge we want to avoid overfitting, this is why we fixed the number of epochs to such a low value.
+
+The first model optimized with ADAM and the first model optimized with SGD will be evaluated, based on the test loss value.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{c c c c c}
+\hline
+Layers & Hidden size & L.R. & Window & Optimizer \\
+\hline
+1 & 64 & $10^{-2}$ & 20 & ADAM \\
+1 & 128 & $10^{-2}$ & 30 & SGD \\
+\hline
+\end{tabular}
+\caption{Top-performing LSTM configurations}
+\label{tab:lstm_top_models}
+\end{table}
+
+\subsection{Training time}
+
+Model training times are as follows:
+
+18.49 seconds for the best ADAM optimized LSTM model;
+
+18.25 seconds for the best SGD optimized LSTM model.
+
+\subsection{Simulation accuracy}
+
+Model Closed-Loop MSE:
+
+6089.139160 achieved the best ADAM optimized LSTM model;
+
+1375.115967 achieved the best SGD optimized LSTM model.\\
+
+The Figures \Ref{fig:figure1sgd} and \Ref{fig:figure1adam} illustrate the closed-loop simulation results for both the best ADAM and SGD optimized LSTM models. The plots compare the predicted outputs against the actual system outputs over the simulation period, highlighting the models' ability to capture system dynamics.
+
+\begin{figure}[ht!]
+   \centering
+   \begin{subfigure}[b]{1.0\textwidth}
+       \centering
+       \includegraphics[width=\textwidth]{Images/LTSM_Images/image_1_sgd.png}
+       \caption{Best SGD optimized LSTM model in closed-loop simulation}
+       \label{fig:figure1sgd}
+   \end{subfigure}
+   \vfill
+   \begin{subfigure}[b]{1.0\textwidth}
+       \centering
+       \includegraphics[width=\textwidth]{Images/LTSM_Images/image_1_adam.png}
+       \caption{Best ADAM optimized LSTM model in closed-loop simulation}
+       \label{fig:figure1adam}
+   \end{subfigure}
+   \hfill
+\end{figure}
+
+\subsection{Model complexity}
+
+The best ADAM optimized LSTM model has the following complexity metrics:
+
+total parameters: 20102
+
+lstm parameters: 19712
+
+fc parameters: 390
+
+flops per timestep: 39680\\
+
+The best SGD optimized LSTM model has the following complexity metrics:
+
+total parameters: 72966
+
+lstm parameters: 72192
+
+fc parameters: 774
+
+flops per timestep: 144896
+

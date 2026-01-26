@@ -21,12 +21,15 @@
 \contentsline {subsection}{\numberline {3.2.1}Structure Selection Algorithm}{11}{}%
 \contentsline {subsection}{\numberline {3.2.2}Structure Selection Results}{11}{}%
 \contentsline {section}{\numberline {3.3}Conclusions}{13}{}%
-\contentsline {chapter}{\numberline {4}LTSM RNN Model}{14}{}%
+\contentsline {chapter}{\numberline {4}LTSM Model}{14}{}%
 \contentsline {section}{\numberline {4.1}Introduction}{14}{}%
 \contentsline {subsection}{\numberline {4.1.1}Data Loaders Organization}{15}{}%
 \contentsline {section}{\numberline {4.2}Hyperparameter \& Structural Selection}{15}{}%
 \contentsline {subsection}{\numberline {4.2.1}Configuration Selection Algorithm}{15}{}%
 \contentsline {subsection}{\numberline {4.2.2}Configuration Selection Results}{16}{}%
-\contentsline {subsection}{\numberline {4.2.3}Final Model Selection}{16}{}%
+\contentsline {subsection}{\numberline {4.2.3}Final Model Selection}{17}{}%
 \contentsline {section}{\numberline {4.3}Overall Performance Evaluation}{17}{}%
-\contentsline {section}{\numberline {4.4}Conclusion}{17}{}%
+\contentsline {subsection}{\numberline {4.3.1}Training time}{18}{}%
+\contentsline {subsection}{\numberline {4.3.2}Simulation accuracy}{18}{}%
+\contentsline {subsection}{\numberline {4.3.3}Model complexity}{18}{}%
+\contentsline {section}{\numberline {4.4}Conclusion}{19}{}%

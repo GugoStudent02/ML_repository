@@ -1,4 +1,4 @@
-\chapter{LTSM RNN Model}
+\chapter{LTSM Model}
 
 \section{Introduction}
 
@@ -12,3 +12,7 @@
 \input{Chapters/LTSM_Sections/Overall_Performance_Evaluation.tex}
 
 \section{Conclusion}
+
+It is evident that the LTSM optimized with ADAM outperforms the LTSM optimized with SGD in predicting the robot configurations in open-loop simulations. On the other hand, although ADAM presents a lower test loss, it fails to generalize in closed-loop simulations, where the LTSM optimized with SGD shows a better (not optimal) performance. The training time is almost the same but the complexity of the model optimized with ADAM is significantly lower.
+
+The choice of the model in this case depends on the application. If the model is to be used in open-loop simulations, then the LTSM optimized with ADAM is the best choice. However, if the model is to be used in closed-loop simulations, then the LTSM optimized with SGD is preferred.
