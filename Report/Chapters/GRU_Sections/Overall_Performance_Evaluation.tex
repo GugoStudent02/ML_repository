@@ -1,0 +1,81 @@
+In this section, we evaluate the performance of the top GRU models for each optimization algorithm based on three key criteria: simulation accuracy, training time, and model complexity. The number of epochs for training is fixed at 20 for all configurations to ensure a fair comparison, since the amount of data is not so big we want to avoid overfitting, this is why we fixed the number of epochs to such a low value.
+
+The first model optimized with ADAM and the first model optimized with SGD will be evaluated, based on the test loss value.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{c c c c c}
+\hline
+\#Layers & Hidden size & L.R. & Window & Optimizer \\
+\hline
+1 & 32 & $10^{-2}$ & 20 & ADAM \\
+1 & 128 & $10^{-2}$ & 50 & SGD \\
+\hline
+\end{tabular}
+\caption{Top-performing LSTM configurations.}
+\label{tab:gru_top_models}
+\end{table}
+
+\subsection{Training time}
+
+Model training times are as follows:
+
+16.67 seconds for the best ADAM optimized GRU model;
+
+16.63 seconds for the best SGD optimized GRU model.
+
+\subsection{Simulation accuracy}
+
+Model Closed-Loop MSE based on raw data:
+
+4725.424805 achieved by the best ADAM optimized GRU model;
+
+2146.977783 achieved by the best SGD optimized GRU model.
+
+\vspace{1em}
+
+The Figures \Ref{fig:figure1sgdgru} and \Ref{fig:figure1adamgru} illustrate the closed-loop simulation results for both the best ADAM and SGD optimized GRU models. The plots compare the predicted outputs against the actual system outputs over the simulation period, highlighting the models' ability to capture system dynamics.
+
+\begin{figure}[ht!]
+   \centering
+   \begin{subfigure}[b]{1.0\textwidth}
+       \centering
+       \includegraphics[width=\textwidth]{Images/GRU_Images/image_1_sgd.png}
+       \caption{Best SGD optimized GRU model in closed-loop simulation}
+       \label{fig:figure1sgdgru}
+   \end{subfigure}
+   \vfill
+   \begin{subfigure}[b]{1.0\textwidth}
+       \centering
+       \includegraphics[width=\textwidth]{Images/GRU_Images/image_1_adam.png}
+       \caption{Best ADAM optimized GRU model in closed-loop simulation}
+       \label{fig:figure1adamgru}
+   \end{subfigure}
+   \hfill
+\end{figure}
+
+\subsection{Model complexity}
+
+The best ADAM optimized GRU model has the following complexity metrics:
+
+total parameters: 4518
+
+gru parameters: 4320
+
+fc parameters: 198
+
+flops per timestep: 8832
+
+\vspace{1em}
+
+The best SGD optimized GRU model has the following complexity metrics:
+
+total parameters: 54918
+
+gru parameters: 54144
+
+fc parameters: 774
+
+flops per timestep: 109056
+
+

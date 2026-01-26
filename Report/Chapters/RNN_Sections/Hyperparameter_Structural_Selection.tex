@@ -1,47 +1,65 @@
 The purpose of this procedure is to perform a systematic hyperparameter and structural selection for a recurrent neural network model by evaluating multiple configurations and comparing their training and validation performance. The selection process is implemented as an exhaustive grid search over architectural and optimization parameters.
 
-\subsection{Structure Selection Algorithm}
+\subsection{Configuration Selection Algorithm}
 
-The algorithm systematically evaluates a range of hyperparameters and structural choices for the RNN model as reported in the Table \Ref{tab:rnn_search_space}. For each combination of these parameters, a new model instance is initialized and trained using 10 epochs and a window of length 5. The validation losses are recorded for each configuration, enabling a comparative analysis of model performance across different settings.
+The inspection focused on five primary dimensions: the size of the hidden state, the depth of the recurrent network, the learning rate of the optimizer and the length of the input sequence window. The hidden state dimension was varied to control the representational capacity of the RNN, while the number of stacked recurrent layers was increased to evaluate the effect of model depth on temporal feature extraction. The learning rate was explored across multiple orders of magnitude to balance convergence speed and training stability. In parallel, different input window lengths were evaluated to analyze how much past information is required to accurately predict the current output.
 
-\begin{table}[ht!]
+A first evaluation grid was defined as repoted in Table \Ref{tab:rnn_search_space}.
+
+\begin{table}[ht]
 \centering
-\begin{tabular}{c c c}
+\begin{tabular}{l c c c}
 \hline
-Number of layers & Hidden units per layer & Learning rates \\
+Architecture & L.R. & Window & Optimizer \\
 \hline
-1 & 64, 128, 256 & $10^{-2},\,10^{-3}$ \\
-2 & 64, 128, 256 & $10^{-2},\,10^{-3}$ \\
-3 & 64, 128, 256 & $10^{-2},\,10^{-3}$ \\
+1 layer (32 units)   & $10^{-2}, 10^{-3}$ & 5, 10, 50, 100 & ADAM, SGD\\
+1 layer (64 units)   & $10^{-2}, 10^{-3}$ & 5, 10, 50, 100 & ADAM, SGD\\
+1 layer (128 units)  & $10^{-2}, 10^{-3}$ & 5, 10, 50, 100 & ADAM, SGD\\
+2 layers (32 units)  & $10^{-2}, 10^{-3}$ & 5, 10, 50, 100 & ADAM, SGD\\
+2 layers (64 units)  & $10^{-2}, 10^{-3}$ & 5, 10, 50, 100 & ADAM, SGD\\
+2 layers (128 units) & $10^{-2}, 10^{-3}$ & 5, 10, 50, 100 & ADAM, SGD\\
+3 layers (32 units)   & $10^{-2}, 10^{-3}$ & 5, 10, 50, 100 & ADAM, SGD\\
+3 layers (64 units)  & $10^{-2}, 10^{-3}$ & 5, 10, 50, 100 & ADAM, SGD\\
+3 layers (128 units) & $10^{-2}, 10^{-3}$ & 5, 10, 50, 100 & ADAM, SGD\\
 \hline
 \end{tabular}
-\caption{Hyperparameter search space for the RNN model, reporting the tested number of recurrent layers, hidden units per layer, and learning rates.}
+\caption{RNN hyperparameter search space.}
 \label{tab:rnn_search_space}
 \end{table}
 
-\subsection{Structure Selection Results}
+For each combination of hyperparameters, a new RNN model was instantiated and trained for 10 epochs using a dropout rate of 0.2 and batch size of 128. Validation performance was monitored at each epoch, and the final validation loss was used as a criterion for comparing different configurations. During previous grid searching it was evident that learning rates like $10^{-1}$ and $10^{-4}$ were highly inefficient compred to the ones used in this grid, so they have been discarded in the end.
 
-The results of the hyperparameter and structural selection process are shown in Figure \Ref{fig:rnn_hyperparameter_selection}, which illustrates the validation losses for each configuration tested. The configurations are grouped by the number of layers, with different colors representing varying hidden unit sizes and learning rates.
+\vspace{1em}
 
-\begin{figure}[ht!]
-    \centering
-    \begin{subfigure}[b]{0.7\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{Images/RNN_Images/image_1A.png}
-    \end{subfigure}
-    \hfill
-    \begin{subfigure}[b]{0.7\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{Images/RNN_Images/image_1B.png}
-    \end{subfigure}
-    \vfill
-    \begin{subfigure}[b]{0.7\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{Images/RNN_Images/image_1C.png}
-    \end{subfigure}
-    \vfill
-    \caption{RNN model validation losses for different structural configurations.}
-    \label{fig:rnn_hyperparameter_selection}
-\end{figure}
+In total, 144 models are analyzed.
 
-It is evident that the more the network is complex (i.e., more layers and hidden units), the lower the validation loss achieved. The main problem is that the simple RNN architecture is not efficient in capturing dependencies, leading to suboptimal performance even with increased complexity if compared to NNARX models. Therefore, the final selected configuration for the RNN model consists of 3 layers with 256 hidden which has a total number of parameters equal to 332,294 with a validation loss of just 0.0677 and a training time of 42.39 seconds.
+\subsection{Configuration Selection Results}
+
+The results demonstrate that the configurations have unconsistent convergence behavior.
+
+Analyzing the top six configurations (reported in Table \Ref{tab:rnn_top_results}), it is evident that this NN model is not effective in capturing the system dynamics even for prediction task.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{l c c c c c c}
+\hline
+Rank & Layers & Hidden size & L.R. & Window & Val. loss & Optimizer \\
+\hline
+Top 1 & 3 & 128 & 0.001 & 10 & 0.210865 & ADAM \\
+Top 2 & 2 & 128 & 0.001 & 10 & 0.283479 & ADAM \\
+Top 3 & 3 & 128 & 0.001 & 5  & 0.306610 & ADAM \\
+Top 4 & 2 & 64  & 0.001 & 50 & 0.323434 & ADAM \\
+Top 5 & 1 & 128 & 0.001 & 10 & 0.328619 & ADAM \\
+Top 6 & 2 & 128 & 0.001 & 5  & 0.343215 & ADAM \\
+\hline
+\end{tabular}
+\caption{Top-performing RNN configurations ranked by final validation loss}
+\label{tab:rnn_top_results}
+\end{table}
+
+I reported just the models optimized by ADAM algoritm because it is the one which allows the model to have a faster convergence and still, if compared with NNARX model results, there is a difference of four orders of magnitude, which is uncomparable in terms of perofrmance.
+
+\subsection{Final Model Selection}
+
+The results obtained make any further consideration not worthy to be explored.
+

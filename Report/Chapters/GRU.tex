@@ -1,0 +1,18 @@
+\chapter{GRU Model}
+
+\section{Introduction}
+
+\input{Chapters/GRU_Sections/Introduction.tex}
+
+\section{Hyperparameter \& Structural Selection}
+
+\input{Chapters/GRU_Sections/Hyperparameter_Structural_Selection.tex}
+\section{Overall Performance Evaluation}
+
+\input{Chapters/GRU_Sections/Overall_Performance_Evaluation.tex}
+
+\section{Conclusion}
+
+It is evident that the GRU optimized with ADAM outperforms the GRU optimized with SGD in predicting the robot configurations in open-loop simulations. On the other hand, although ADAM presents a lower test loss, it fails to generalize in closed-loop simulations, where the LTSM optimized with SGD shows a better (even if not sufficient) performance. The training time is almost the same but the complexity of the model optimized with ADAM is significantly lower.
+
+The choice of the model in this case depends on the application. If the model is to be used in open-loop simulations, then the GRU optimized with ADAM is the best choice. However, if the model is to be used in closed-loop simulations, then the GRU optimized with SGD is preferred.

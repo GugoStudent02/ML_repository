@@ -2,15 +2,15 @@ The architecture and training hyperparameters of the LSTM model were selected th
 
 \subsection{Configuration Selection Algorithm}
 
-The inspection focused on four primary dimensions: the size of the hidden state, the depth of the recurrent network, the learning rate of the optimizer and the length of the input sequence window. The hidden state dimension was varied to control the representational capacity of the LSTM, while the number of stacked recurrent layers was increased to evaluate the effect of model depth on temporal feature extraction. The learning rate was explored across multiple orders of magnitude to balance convergence speed and training stability. In parallel, different input window lengths were evaluated to analyze how much past information is required to accurately predict the current output.
+The inspection focused on five primary dimensions: the size of the hidden state, the depth of the recurrent network, the learning rate of the optimizer and the length of the input sequence window. The hidden state dimension was varied to control the representational capacity of the LSTM cells, while the number of stacked recurrent layers was increased to evaluate the effect of model depth on temporal feature extraction. The learning rate was explored across multiple orders of magnitude to balance convergence speed and training stability. In parallel, different input window lengths were evaluated to analyze how much past information is required to accurately predict the current output.
 
 A first evaluation grid was defined as repoted in Table \Ref{tab:lstm_search_space}.
 
 \begin{table}[ht]
 \centering
-\begin{tabular}{l c c c}
+\begin{tabular}{l c c c} 
 \hline
-Architecture (LSTM) & Learning rate & Window size & Optimizer \\
+Architecture & L.R. & Window & Optimizer \\
 \hline
 1 layer (32 units)   & $10^{-2}, 10^{-3}$ & 10, 20, 30, 50, 100 & ADAM, SGD\\
 1 layer (64 units)   & $10^{-2}, 10^{-3}$ & 10, 20, 30, 50, 100 & ADAM, SGD\\
@@ -23,7 +23,7 @@ Architecture (LSTM) & Learning rate & Window size & Optimizer \\
 3 layers (128 units) & $10^{-2}, 10^{-3}$ & 10, 20, 30, 50, 100 & ADAM, SGD\\
 \hline
 \end{tabular}
-\caption{LSTM hyperparameter search space, including network depth, hidden state size, learning rates, and input window lengths.}
+\caption{LSTM hyperparameter search space.}
 \label{tab:lstm_search_space}
 \end{table}
 
@@ -34,24 +34,6 @@ In total, 180 models are analyzed.
 \subsection{Configuration Selection Results}
 
 The results demonstrate that the configurations have consistent convergence behavior and satisfactory generalization performance in prediction task.
-
-% \begin{figure}[ht!]
-%    \centering
-%    \begin{subfigure}[b]{0.9\textwidth}
-%        \centering
-%        \includegraphics[width=\textwidth]{Images/LTSM_Images/image_1_SGD.png}
-%        \caption{SGD optimization}
-%        \label{fig:figure1ADAM}
-%    \end{subfigure}
-%    \vfill
-%    \begin{subfigure}[b]{0.9\textwidth}
-%        \centering
-%        \includegraphics[width=\textwidth]{Images/LTSM_Images/image_1_ADAM.png}
-%        \caption{ADAM optimization}
-%        \label{fig:figure1SGD}
-%    \end{subfigure}
-%    \hfill
-% \end{figure}
 
 Analyzing the top three configurations for each optimization algorithm (reported in Table \Ref{tab:lstm_top_results}), it is evident that a single-layer LSTM and $10^{-2}$ learning rate consistently outperformed deeper architectures. Moreover, the ADAM optimizer yielded significantly better results compared to SGD across all configurations for the prediction task.
 

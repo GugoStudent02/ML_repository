@@ -1,4 +1,4 @@
-In this section, we evaluate the performance of the top LTSM models for each algorithm based on three key criteria: simulation accuracy, training time, and model complexity. The number of epochs for training is fixed at 20 for all configurations to ensure a fair comparison, since the amount of data is huge we want to avoid overfitting, this is why we fixed the number of epochs to such a low value.
+In this section, we evaluate the performance of the top LTSM models for each optimization algorithm based on three key criteria: simulation accuracy, training time, and model complexity. The number of epochs for training is fixed at 20 for all configurations to ensure a fair comparison, since the amount of data is not so big we want to avoid overfitting, this is why we fixed the number of epochs to such a low value.
 
 The first model optimized with ADAM and the first model optimized with SGD will be evaluated, based on the test loss value.
 
@@ -6,7 +6,7 @@ The first model optimized with ADAM and the first model optimized with SGD will 
 \centering
 \begin{tabular}{c c c c c}
 \hline
-Layers & Hidden size & L.R. & Window & Optimizer \\
+\#Layers & Hidden size & L.R. & Window & Optimizer \\
 \hline
 1 & 64 & $10^{-2}$ & 20 & ADAM \\
 1 & 128 & $10^{-2}$ & 30 & SGD \\

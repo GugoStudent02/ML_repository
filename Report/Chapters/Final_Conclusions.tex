@@ -1,0 +1,29 @@
+\chapter{Final Conclusions}
+
+\textbf{Bias–Efficiency Trade-off in Grid Search Evaluation:}
+
+When selecting the best configurations using a limited number of training epochs, simpler architectures tend to be favored because they converge faster than more complex models. This introduces a mild selection bias toward low-complexity networks (less deep). However, given the available computational resources, this trade-off is acceptable: the objective was not exhaustive convergence of every model, but an efficient and systematic comparison across a large grid of architectures. Within this framework, the adopted procedure provides a reliable ranking of configurations while keeping the overall computational cost tractable.
+
+\vspace{1em}
+
+\textbf{Limitations of the Evaluated Architectures}
+
+The objective of this report was to explore and compare different neural network architectures rather than to achieve optimal performance. Consequently, the obtained results (particularly in closed-loop simulation tasks) are not fully satisfactory in terms of accuracy and robustness. This is mainly due to the deliberate use of simplified versions of recurrent neural networks, such as basic RNNs, LSTMs, and GRUs. More recent and advanced variants of these models exist and may provide significantly improved performance. However, the scope of the project was explicitly constrained to the analysis of the simplest formulations, and therefore no extensive architectural optimizations or state-of-the-art enhancements were considered.
+
+\vspace{1em}
+
+\textbf{Comparison Between RNN, LSTM, and GRU Architectures}
+
+Compared to simple RNNs, LSTMs provide improved training stability and superior performance on tasks that require retaining information over long time horizons, thanks to their gating mechanisms that mitigate vanishing and exploding gradient issues. This benefit comes at the cost of increased computational complexity and a higher number of parameters. GRUs offer a compromise between these two architectures: by using a simplified gating structure, they reduce model complexity and parameter count compared to LSTMs, while still achieving comparable performance on many sequence modeling tasks. As a result, GRUs provide a favorable balance between efficiency and accuracy, especially when computational resources or training time are limited.
+
+\vspace{1em}
+
+\textbf{Prediction Performance Evaluation}
+
+The prediction results achieved by the proposed models can be considered satisfactory, as the target variance was normalized to unity. In the worst-performing cases (excluding the simple RNN architecture) the test RMSE reached a value of 0.045022. These results refer to models optimized using the ADAM optimizer, which exhibits faster convergence. Comparable performance can also be attained with stochastic gradient descent (SGD), provided that a sufficiently longer training horizon is employed.
+
+\vspace{1em}
+
+\textbf{Optimizer Comparison and Generalization}
+
+Stochastic gradient descent (SGD) has been shown in the literature to provide superior generalization performance compared to adaptive methods. Consistently with these findings, in the simulation tasks considered in this work, models trained with SGD achieved lower MSE values than those optimized with ADAM. Both optimizers were nonetheless explored: ADAM to highlight its faster convergence properties, and SGD both for its stronger generalization capability and because these two optimization strategies were the ones introduced and analyzed during the laboratory sessions.

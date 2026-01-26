@@ -1,0 +1,21 @@
+The \textbf{Gated Recurrent Unit (GRU)} is a type of recurrent neural network (RNN) designed to capture long-term dependencies in sequential data while mitigating the vanishing gradient problem common in standard RNNs. Introduced by Cho \textit{et al.} (2014), the GRU simplifies the architecture of the Long Short-Term Memory (LSTM) network by combining the forget and input gates into a single update gate and using a reset gate to control how much past information to forget.
+
+Formally, the GRU updates at each time step $t$ are computed as:
+\[
+z_t = \sigma(W_z x_t + U_z h_{t-1} + b_z) \quad (update gate)
+\]
+\[
+r_t = \sigma(W_r x_t + U_r h_{t-1} + b_r) \quad (reset gate)
+\]
+\[
+\tilde{h}_t = \tanh(W_h x_t + U_h (r_t \odot h_{t-1}) + b_h)
+\]
+\[
+h_t = (1 - z_t) \odot h_{t-1} + z_t \odot \tilde{h}_t
+\]
+where $x_t$ is the input at time $t$, $h_{t-1}$ is the previous hidden state, and $\sigma$ denotes the sigmoid activation. The element-wise multiplication is denoted by $\odot$.
+
+\subsection{Data Loaders Organization}
+
+The data loading procedure is the same used for simple RNN.
+

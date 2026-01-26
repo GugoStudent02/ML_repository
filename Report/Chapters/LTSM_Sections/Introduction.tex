@@ -3,38 +3,25 @@
 \[
 \mathbf{f}_t = \sigma(\mathbf{W}_f \mathbf{x}_t + \mathbf{U}_f \mathbf{h}_{t-1} + \mathbf{b}_f)
 \]
-
 \[
 \mathbf{i}_t = \sigma(\mathbf{W}_i \mathbf{x}_t + \mathbf{U}_i \mathbf{h}_{t-1} + \mathbf{b}_i)
 \]
-
 \[
 \tilde{\mathbf{c}}_t = \tanh(\mathbf{W}_c \mathbf{x}_t + \mathbf{U}_c \mathbf{h}_{t-1} + \mathbf{b}_c)
 \]
-
 \[
 \mathbf{c}_t = \mathbf{f}_t \odot \mathbf{c}_{t-1} + \mathbf{i}_t \odot \tilde{\mathbf{c}}_t
 \]
-
 \[
 \mathbf{o}_t = \sigma(\mathbf{W}_o \mathbf{x}_t + \mathbf{U}_o \mathbf{h}_{t-1} + \mathbf{b}_o)
 \]
-
 \[
 \mathbf{h}_t = \mathbf{o}_t \odot \tanh(\mathbf{c}_t)
 \]
 
 where $\mathbf{x}_t$ is the input at time $t$, $\mathbf{h}_{t-1}$ is the previous hidden state, $\sigma$ is the sigmoid function, $\tanh$ is the hyperbolic tangent function, and $\odot$ denotes element-wise multiplication. The forget gate $\mathbf{f}_t$ controls which information from the previous cell state $\mathbf{c}_{t-1}$ is retained, the input gate $\mathbf{i}_t$ determines how much new information $\tilde{\mathbf{c}}_t$ is added, and the output gate $\mathbf{o}_t$ regulates the exposure of the cell state to the hidden state $\mathbf{h}_t$.  
 
-Compared to simple RNNs, LSTMs provide improved stability during training and superior performance on tasks requiring memory of events over extended time spans, at the cost of increased computational complexity due to the gating mechanisms.
-
 \subsection{Data Loaders Organization}
 
-The data loading procedure prevents statistical leakage between training, validation, and test sets. The forward identification dataset, consisting of multivariate time series for inputs and outputs, is first normalized from the raw training data set (since there was only availability of training dataset, it has been splitted into two subsets: the new training and validation subsets with a proportion similar to the training and test raw data length) and applied consistently to the validation and test row data sets. Subsequently, the time series are transformed into supervised learning samples using a \textbf{sliding window} approach, where a fixed history of past inputs and outputs is combined into feature vectors and the current output forms the target. Finally, PyTorch \texttt{DataLoader} objects provide batched access, with the training loader shuffling samples while validation and test loaders preserve the sequence order.\\
-
-The inputs correspond to the samples of the manipulated variable $u(t)$ and the outputs to the samples of the output variable $y(t)$. Given a window size of $T$, each input sample at time step $k$ is constructed as
-\[
-\mathbf{x}(k) = \big[ \mathbf{u}_{k-T:k-1}, \, \mathbf{y}_{k-T:k-1} \big]
-\]
-and the corresponding target output is: $\mathbf{y}(k)$.
+The data loading procedure is the same used for simple RNN.
 

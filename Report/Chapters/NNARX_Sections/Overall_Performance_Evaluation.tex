@@ -30,7 +30,9 @@ Model Closed-Loop MSE based on raw data:
 
 $\infty$ achieved by the best ADAM optimized NNARX model;
 
-$\infty$ achieved by the best SGD optimized NNARX model.\\
+$\infty$ achieved by the best SGD optimized NNARX model.
+
+\vspace{1em}
 
 The Figures \Ref{fig:figure1sgdnnarx} and \Ref{fig:figure1adamnnarx} illustrate the closed-loop simulation results for both the best ADAM and SGD optimized LSTM models. The plots compare the predicted outputs against the actual system outputs over the simulation period, highlighting the models' ability to capture system dynamics, which is really bad in closed-loop, since all the results diverge. This is because the error accumulates by costruction for NNARX model over predictions in closed-loop.
 
@@ -58,7 +60,9 @@ The best ADAM optimized NNARX model has the following complexity metrics:
 
 total parameters: 55430
 
-flops per timestep: 112396\\
+flops per timestep: 112396
+
+\vspace{1em}
 
 The best SGD optimized NNARX model has the following complexity metrics:
 

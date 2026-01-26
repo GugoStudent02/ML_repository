@@ -1,36 +1,49 @@
 \babel@toc {english}{}\relax 
-\contentsline {chapter}{\numberline {1}Introduction}{2}{}%
-\contentsline {section}{\numberline {1.1}Dataset Description}{2}{}%
-\contentsline {section}{\numberline {1.2}Optimization Algorithms}{2}{}%
-\contentsline {section}{\numberline {1.3}Loss Function}{2}{}%
-\contentsline {chapter}{\numberline {2}NNARX Model}{3}{}%
-\contentsline {section}{\numberline {2.1}Introduction}{3}{}%
-\contentsline {subsection}{\numberline {2.1.1}Data Loaders Organization}{3}{}%
-\contentsline {section}{\numberline {2.2}Hyperparameter \& Structural Selection}{3}{}%
-\contentsline {subsection}{\numberline {2.2.1}Configuration Selection Algorithm}{3}{}%
-\contentsline {subsection}{\numberline {2.2.2}Configuration Selection Results}{4}{}%
-\contentsline {subsection}{\numberline {2.2.3}Final Model Selection}{4}{}%
-\contentsline {section}{\numberline {2.3}Overall Performance Evaluation}{5}{}%
-\contentsline {subsection}{\numberline {2.3.1}Training time}{5}{}%
-\contentsline {subsection}{\numberline {2.3.2}Simulation accuracy}{5}{}%
-\contentsline {subsection}{\numberline {2.3.3}Model complexity}{6}{}%
-\contentsline {section}{\numberline {2.4}Conclusion}{6}{}%
-\contentsline {chapter}{\numberline {3}Simple RNN Model}{8}{}%
-\contentsline {section}{\numberline {3.1}Introduction}{8}{}%
-\contentsline {subsection}{\numberline {3.1.1}Optimization Algorithms}{8}{}%
+\contentsline {chapter}{\numberline {1}Introduction}{3}{}%
+\contentsline {section}{\numberline {1.1}Dataset Description}{3}{}%
+\contentsline {section}{\numberline {1.2}Optimization Algorithms}{3}{}%
+\contentsline {section}{\numberline {1.3}Loss Function}{3}{}%
+\contentsline {chapter}{\numberline {2}NNARX Model}{4}{}%
+\contentsline {section}{\numberline {2.1}Introduction}{4}{}%
+\contentsline {subsection}{\numberline {2.1.1}Data Loaders Organization}{4}{}%
+\contentsline {section}{\numberline {2.2}Hyperparameter \& Structural Selection}{4}{}%
+\contentsline {subsection}{\numberline {2.2.1}Configuration Selection Algorithm}{4}{}%
+\contentsline {subsection}{\numberline {2.2.2}Configuration Selection Results}{5}{}%
+\contentsline {subsection}{\numberline {2.2.3}Final Model Selection}{5}{}%
+\contentsline {section}{\numberline {2.3}Overall Performance Evaluation}{6}{}%
+\contentsline {subsection}{\numberline {2.3.1}Training time}{6}{}%
+\contentsline {subsection}{\numberline {2.3.2}Simulation accuracy}{6}{}%
+\contentsline {subsection}{\numberline {2.3.3}Model complexity}{8}{}%
+\contentsline {section}{\numberline {2.4}Conclusion}{8}{}%
+\contentsline {chapter}{\numberline {3}Simple RNN Model}{9}{}%
+\contentsline {section}{\numberline {3.1}Introduction}{9}{}%
 \contentsline {section}{\numberline {3.2}Hyperparameter \& Structural Selection}{9}{}%
-\contentsline {subsection}{\numberline {3.2.1}Structure Selection Algorithm}{9}{}%
-\contentsline {subsection}{\numberline {3.2.2}Structure Selection Results}{9}{}%
-\contentsline {section}{\numberline {3.3}Conclusions}{10}{}%
-\contentsline {chapter}{\numberline {4}LTSM Model}{12}{}%
+\contentsline {subsection}{\numberline {3.2.1}Configuration Selection Algorithm}{10}{}%
+\contentsline {subsection}{\numberline {3.2.2}Configuration Selection Results}{10}{}%
+\contentsline {subsection}{\numberline {3.2.3}Final Model Selection}{11}{}%
+\contentsline {section}{\numberline {3.3}Conclusions}{11}{}%
+\contentsline {chapter}{\numberline {4}Simple LTSM Model}{12}{}%
 \contentsline {section}{\numberline {4.1}Introduction}{12}{}%
 \contentsline {subsection}{\numberline {4.1.1}Data Loaders Organization}{12}{}%
-\contentsline {section}{\numberline {4.2}Hyperparameter \& Structural Selection}{13}{}%
+\contentsline {section}{\numberline {4.2}Hyperparameter \& Structural Selection}{12}{}%
 \contentsline {subsection}{\numberline {4.2.1}Configuration Selection Algorithm}{13}{}%
-\contentsline {subsection}{\numberline {4.2.2}Configuration Selection Results}{14}{}%
-\contentsline {subsection}{\numberline {4.2.3}Final Model Selection}{15}{}%
-\contentsline {section}{\numberline {4.3}Overall Performance Evaluation}{15}{}%
+\contentsline {subsection}{\numberline {4.2.2}Configuration Selection Results}{13}{}%
+\contentsline {subsection}{\numberline {4.2.3}Final Model Selection}{14}{}%
+\contentsline {section}{\numberline {4.3}Overall Performance Evaluation}{14}{}%
 \contentsline {subsection}{\numberline {4.3.1}Training time}{15}{}%
-\contentsline {subsection}{\numberline {4.3.2}Simulation accuracy}{16}{}%
-\contentsline {subsection}{\numberline {4.3.3}Model complexity}{16}{}%
-\contentsline {section}{\numberline {4.4}Conclusion}{16}{}%
+\contentsline {subsection}{\numberline {4.3.2}Simulation accuracy}{15}{}%
+\contentsline {subsection}{\numberline {4.3.3}Model complexity}{15}{}%
+\contentsline {section}{\numberline {4.4}Conclusion}{15}{}%
+\contentsline {chapter}{\numberline {5}GRU Model}{18}{}%
+\contentsline {section}{\numberline {5.1}Introduction}{18}{}%
+\contentsline {subsection}{\numberline {5.1.1}Data Loaders Organization}{18}{}%
+\contentsline {section}{\numberline {5.2}Hyperparameter \& Structural Selection}{18}{}%
+\contentsline {subsection}{\numberline {5.2.1}Configuration Selection Algorithm}{18}{}%
+\contentsline {subsection}{\numberline {5.2.2}Configuration Selection Results}{19}{}%
+\contentsline {subsection}{\numberline {5.2.3}Final Model Selection}{19}{}%
+\contentsline {section}{\numberline {5.3}Overall Performance Evaluation}{20}{}%
+\contentsline {subsection}{\numberline {5.3.1}Training time}{21}{}%
+\contentsline {subsection}{\numberline {5.3.2}Simulation accuracy}{21}{}%
+\contentsline {subsection}{\numberline {5.3.3}Model complexity}{21}{}%
+\contentsline {section}{\numberline {5.4}Conclusion}{21}{}%
+\contentsline {chapter}{\numberline {6}Final Conclusions}{23}{}%

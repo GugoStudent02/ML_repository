@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2025.11.12)  26 JAN 2026 16:18
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2025.11.12)  26 JAN 2026 22:33
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -156,126 +156,70 @@ LaTeX Font Info:    External font `cmex10' loaded for size
 (Font)              <8> on input line 3.
 LaTeX Font Info:    External font `cmex10' loaded for size
 (Font)              <6> on input line 3.
-)
+ [1
+
+])
 \tf@toc=\write3
 \openout3 = `report.toc'.
 
- [1
-
-] (./Chapters/Introduction.tex
+ [2] (./Chapters/Introduction.tex
 Chapter 1.
 
 Underfull \hbox (badness 10000) in paragraph at lines 5--6
 
  []
 
-) (./Chapters/NNARX.tex [2
+) (./Chapters/NNARX.tex [3
 
 ]
 Chapter 2.
-(./Chapters/NNARX_Sections/Introduction.tex) (./Chapters/NNARX_Sections/Hyperparameter_Structural_Selection.tex
-Underfull \hbox (badness 10000) in paragraph at lines 22--23
+(./Chapters/NNARX_Sections/Introduction.tex) (./Chapters/NNARX_Sections/Hyperparameter_Structural_Selection.tex [4
 
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 24--25
-
- []
-
-[3
-
-]
-Underfull \hbox (badness 10000) in paragraph at lines 26--27
-
- []
-
-) [4] (./Chapters/NNARX_Sections/Overall_Performance_Evaluation.tex
-Underfull \hbox (badness 10000) in paragraph at lines 33--34
-
- []
-
-[5]
-<Images/NNARX_Images/image_1_sgd.png, id=35, 1494.58376pt x 992.70876pt>
+]) (./Chapters/NNARX_Sections/Overall_Performance_Evaluation.tex [5] [6]
+<Images/NNARX_Images/image_1_sgd.png, id=39, 1494.58376pt x 992.70876pt>
 File: Images/NNARX_Images/image_1_sgd.png Graphic file (type png)
 <use Images/NNARX_Images/image_1_sgd.png>
-Package pdftex.def Info: Images/NNARX_Images/image_1_sgd.png  used on input line 41.
+Package pdftex.def Info: Images/NNARX_Images/image_1_sgd.png  used on input line 43.
 (pdftex.def)             Requested size: 360.0pt x 239.10323pt.
-<Images/NNARX_Images/image_1_adam.png, id=36, 1495.5875pt x 992.70876pt>
+<Images/NNARX_Images/image_1_adam.png, id=40, 1495.5875pt x 992.70876pt>
 File: Images/NNARX_Images/image_1_adam.png Graphic file (type png)
 <use Images/NNARX_Images/image_1_adam.png>
-Package pdftex.def Info: Images/NNARX_Images/image_1_adam.png  used on input line 48.
+Package pdftex.def Info: Images/NNARX_Images/image_1_adam.png  used on input line 50.
 (pdftex.def)             Requested size: 360.0pt x 238.95175pt.
-
-Underfull \hbox (badness 10000) in paragraph at lines 61--62
-
- []
-
-)) (./Chapters/RNN.tex [6] [7 <./Images/NNARX_Images/image_1_sgd.png (PNG copy)> <./Images/NNARX_Images/image_1_adam.png (PNG copy)>]
+ [7 <./Images/NNARX_Images/image_1_sgd.png (PNG copy)> <./Images/NNARX_Images/image_1_adam.png (PNG copy)>])) (./Chapters/RNN.tex [8]
 Chapter 3.
-(./Chapters/RNN_Sections/Introduction.tex
-Underfull \hbox (badness 10000) in paragraph at lines 8--9
+(./Chapters/RNN_Sections/Introduction.tex) (./Chapters/RNN_Sections/Hyperparameter_Structural_Selection.tex [9
 
- []
-
-) [8
-
-] (./Chapters/RNN_Sections/Hyperparameter_Structural_Selection.tex
-<Images/RNN_Images/image_1A.png, id=47, 1193.45876pt x 592.2125pt>
-File: Images/RNN_Images/image_1A.png Graphic file (type png)
-<use Images/RNN_Images/image_1A.png>
-Package pdftex.def Info: Images/RNN_Images/image_1A.png  used on input line 30.
-(pdftex.def)             Requested size: 251.9989pt x 125.03699pt.
-<Images/RNN_Images/image_1B.png, id=48, 1194.4625pt x 592.2125pt>
-File: Images/RNN_Images/image_1B.png Graphic file (type png)
-<use Images/RNN_Images/image_1B.png>
-Package pdftex.def Info: Images/RNN_Images/image_1B.png  used on input line 35.
-(pdftex.def)             Requested size: 251.9989pt x 124.93758pt.
-<Images/RNN_Images/image_1C.png, id=49, 1194.4625pt x 592.2125pt>
-File: Images/RNN_Images/image_1C.png Graphic file (type png)
-<use Images/RNN_Images/image_1C.png>
-Package pdftex.def Info: Images/RNN_Images/image_1C.png  used on input line 40.
-(pdftex.def)             Requested size: 251.9989pt x 124.93758pt.
-)
+] [10])
 Underfull \hbox (badness 10000) in paragraph at lines 13--14
 
  []
 
-[9]
+
 Underfull \hbox (badness 10000) in paragraph at lines 15--16
 
  []
 
-[10 <./Images/RNN_Images/image_1A.png (PNG copy)> <./Images/RNN_Images/image_1B.png (PNG copy)> <./Images/RNN_Images/image_1C.png (PNG copy)>]) (./Chapters/LTSM.tex [11]
+) (./Chapters/LTSM.tex [11]
 Chapter 4.
-(./Chapters/LTSM_Sections/Introduction.tex
-Underfull \hbox (badness 10000) in paragraph at lines 33--34
+(./Chapters/LTSM_Sections/Introduction.tex) (./Chapters/LTSM_Sections/Hyperparameter_Structural_Selection.tex [12
 
- []
-
-[12
-
-]) (./Chapters/LTSM_Sections/Hyperparameter_Structural_Selection.tex
-Overfull \hbox (6.66063pt too wide) in paragraph at lines 11--26
- [][] 
- []
-
-
+]
 Underfull \hbox (badness 10000) in paragraph at lines 30--31
 
  []
 
-[13] [14]) (./Chapters/LTSM_Sections/Overall_Performance_Evaluation.tex [15]
+[13]) (./Chapters/LTSM_Sections/Overall_Performance_Evaluation.tex [14]
 Underfull \hbox (badness 10000) in paragraph at lines 33--34
 
  []
 
-<Images/LTSM_Images/image_1_sgd.png, id=72, 1494.58376pt x 992.70876pt>
+<Images/LTSM_Images/image_1_sgd.png, id=66, 1494.58376pt x 992.70876pt>
 File: Images/LTSM_Images/image_1_sgd.png Graphic file (type png)
 <use Images/LTSM_Images/image_1_sgd.png>
 Package pdftex.def Info: Images/LTSM_Images/image_1_sgd.png  used on input line 41.
 (pdftex.def)             Requested size: 360.0pt x 239.10323pt.
-<Images/LTSM_Images/image_1_adam.png, id=73, 1494.58376pt x 992.70876pt>
+<Images/LTSM_Images/image_1_adam.png, id=67, 1494.58376pt x 992.70876pt>
 File: Images/LTSM_Images/image_1_adam.png Graphic file (type png)
 <use Images/LTSM_Images/image_1_adam.png>
 Package pdftex.def Info: Images/LTSM_Images/image_1_adam.png  used on input line 48.
@@ -285,20 +229,39 @@ Underfull \hbox (badness 10000) in paragraph at lines 65--66
 
  []
 
-)) [16] [17 <./Images/LTSM_Images/image_1_sgd.png (PNG copy)> <./Images/LTSM_Images/image_1_adam.png (PNG copy)>] (./report.aux) ) 
+) [15]) [16 <./Images/LTSM_Images/image_1_sgd.png (PNG copy)> <./Images/LTSM_Images/image_1_adam.png (PNG copy)>] (./Chapters/GRU.tex [17]
+Chapter 5.
+(./Chapters/GRU_Sections/Introduction.tex) (./Chapters/GRU_Sections/Hyperparameter_Structural_Selection.tex [18
+
+]) [19] (./Chapters/GRU_Sections/Overall_Performance_Evaluation.tex [20]
+<Images/GRU_Images/image_1_sgd.png, id=88, 1494.58376pt x 992.70876pt>
+File: Images/GRU_Images/image_1_sgd.png Graphic file (type png)
+<use Images/GRU_Images/image_1_sgd.png>
+Package pdftex.def Info: Images/GRU_Images/image_1_sgd.png  used on input line 43.
+(pdftex.def)             Requested size: 360.0pt x 239.10323pt.
+<Images/GRU_Images/image_1_adam.png, id=89, 1494.58376pt x 992.70876pt>
+File: Images/GRU_Images/image_1_adam.png Graphic file (type png)
+<use Images/GRU_Images/image_1_adam.png>
+Package pdftex.def Info: Images/GRU_Images/image_1_adam.png  used on input line 50.
+(pdftex.def)             Requested size: 360.0pt x 239.10323pt.
+)) (./Chapters/Final_Conclusions.tex [21] [22 <./Images/GRU_Images/image_1_sgd.png (PNG copy)> <./Images/GRU_Images/image_1_adam.png (PNG copy)>]
+Chapter 6.
+[23
+
+]) [24] (./report.aux) ) 
 Here is how much of TeX's memory you used:
- 4143 strings out of 479574
- 74868 string characters out of 5877219
- 384388 words of memory out of 5000000
- 22085 multiletter control sequences out of 15000+600000
- 475517 words of font info for 49 fonts, out of 8000000 for 9000
+ 4166 strings out of 479574
+ 75755 string characters out of 5877219
+ 385475 words of memory out of 5000000
+ 22097 multiletter control sequences out of 15000+600000
+ 475863 words of font info for 50 fonts, out of 8000000 for 9000
  395 hyphenation exceptions out of 8191
- 55i,10n,63p,1118b,459s stack positions out of 5000i,500n,10000p,200000b,80000s
-</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb>
-Output written on report.pdf (18 pages, 2536172 bytes).
+ 55i,10n,63p,1114b,461s stack positions out of 5000i,500n,10000p,200000b,80000s
+</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb>
+Output written on report.pdf (25 pages, 3067360 bytes).
 PDF statistics:
- 127 PDF objects out of 1000 (max. 8388607)
- 75 compressed objects within 1 object stream
+ 154 PDF objects out of 1000 (max. 8388607)
+ 94 compressed objects within 1 object stream
  0 named destinations out of 1000 (max. 500000)
- 41 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 36 words of extra memory for PDF output out of 10000 (max. 10000000)
 

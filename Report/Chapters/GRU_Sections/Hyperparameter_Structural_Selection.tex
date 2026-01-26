@@ -1,0 +1,84 @@
+The architecture and training hyperparameters of the GRU model were selected through a systematic grid-based exploration. The objective of this procedure was not to identify a strictly optimal configuration, but rather to assess the sensitivity of the model performance to key architectural and training choices and to identify a robust and well-performing region of the hyperparameter space.
+
+\subsection{Configuration Selection Algorithm}
+
+The inspection focused on five primary dimensions: the size of the hidden state, the depth of the recurrent network, the learning rate of the optimizer and the length of the input sequence window. The hidden state dimension was varied to control the representational capacity of the GRU cells, while the number of stacked recurrent layers was increased to evaluate the effect of model depth on temporal feature extraction. The learning rate was explored across multiple orders of magnitude to balance convergence speed and training stability. In parallel, different input window lengths were evaluated to analyze how much past information is required to accurately predict the current output.
+
+A first evaluation grid was defined as repoted in Table \Ref{tab:gru_search_space}.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{l c c c}
+\hline
+Architecture & L.R. & Window & Optimizer \\
+\hline
+1 layer (32 units)   & $10^{-2}, 10^{-3}$ & 10, 20, 30, 50, 100 & ADAM, SGD\\
+1 layer (64 units)   & $10^{-2}, 10^{-3}$ & 10, 20, 30, 50, 100 & ADAM, SGD\\
+1 layer (128 units)  & $10^{-2}, 10^{-3}$ & 10, 20, 30, 50, 100 & ADAM, SGD\\
+2 layers (32 units)  & $10^{-2}, 10^{-3}$ & 10, 20, 30, 50, 100 & ADAM, SGD\\
+2 layers (64 units)  & $10^{-2}, 10^{-3}$ & 10, 20, 30, 50, 100 & ADAM, SGD\\
+2 layers (128 units) & $10^{-2}, 10^{-3}$ & 10, 20, 30, 50, 100 & ADAM, SGD\\
+3 layers (32 units)   & $10^{-2}, 10^{-3}$ & 10, 20, 30, 50, 100 & ADAM, SGD\\
+3 layers (64 units)  & $10^{-2}, 10^{-3}$ & 10, 20, 30, 50, 100 & ADAM, SGD\\
+3 layers (128 units) & $10^{-2}, 10^{-3}$ & 10, 20, 30, 50, 100 & ADAM, SGD\\
+\hline
+\end{tabular}
+\caption{GRU hyperparameter search space.}
+\label{tab:gru_search_space}
+\end{table}
+
+For each combination of hyperparameters, a new GRU model was instantiated and trained for 10 epochs using a dropout rate of 0.2 and batch size of 128. Validation performance was monitored at each epoch, and the final validation loss was used as a criterion for comparing different configurations. During previous grid searching it was evident that learning rates like $10^{-1}$ and $10^{-4}$ were highly inefficient compred to the ones used in this grid, so they have been discarded in the end.
+
+\vspace{1em}
+
+In total, 180 models are analyzed.
+
+\subsection{Configuration Selection Results}
+
+The results demonstrate that the configurations have consistent convergence behavior and satisfactory generalization performance in prediction task.
+
+Analyzing the top three configurations for each optimization algorithm (reported in Table \Ref{tab:lstm_top_results}), it is evident that a single-layer LSTM and $10^{-2}$ learning rate consistently outperformed deeper architectures. Moreover, the ADAM optimizer yielded significantly better results compared to SGD across all configurations for the prediction task.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{l c c c c c c}
+\hline
+Rank & \#Layers & Hidden size & L.R. & Window & Val. loss & Optimizer \\
+\hline
+Top 1 & 1 & 64 & $10^{-2}$ & 30 & 0.000100 & ADAM \\
+Top 2 & 1 & 32 & $10^{-2}$ & 20 & 0.000101 & ADAM \\
+Top 3 & 1 & 64 & $10^{-2}$ & 100 & 0.000109 & ADAM \\
+\hline
+Top 1 & 1 & 128 & $10^{-2}$ & 100 & 0.004144 & SGD \\
+Top 2 & 1 & 128 & $10^{-2}$ & 50 & 0.004185 & SGD \\
+Top 3 & 1 & 128 & $10^{-2}$ & 20 & 0.004198 & SGD \\
+\hline
+\end{tabular}
+\caption{Top-performing LSTM configurations ranked by final validation loss}
+\label{tab:gru_top_results}
+\end{table}
+
+\subsection{Final Model Selection}
+
+Based on the comprehensive hyperparameter exploration, six GRU configurations were selected for final evaluation on the test set, reported in Table \Ref{tab:gru_top_results_final}.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{l c c c c c c}
+\hline
+Rank & \#Layers & Hidden size & L.R. & Window & Test loss & Optimizer \\
+\hline
+Top 1 & 1 & 32 & $10^{-2}$ & 20 & 0.000882 & ADAM \\
+Top 2 & 1 & 64 & $10^{-2}$ & 30 & 0.001153 & ADAM \\
+Top 3 & 1 & 64 & $10^{-2}$ & 100 & 0.002027 & ADAM \\
+\hline
+Top 1 & 1 & 128 & $10^{-2}$ & 50 & 0.019164 & SGD \\
+Top 2 & 1 & 128 & $10^{-2}$ & 20 & 0.019189 & SGD \\
+Top 3 & 1 & 128 & $10^{-2}$ & 100 & 0.019231 & SGD \\
+\hline
+\end{tabular}
+\caption{Top-performing LSTM configurations ranked by test loss.}
+\label{tab:gru_top_results_final}
+\end{table}
+
+It is evident that for the prediction task, the ADAM optimizer significantly outperforms SGD, achieving lower test losses across all selected configurations.

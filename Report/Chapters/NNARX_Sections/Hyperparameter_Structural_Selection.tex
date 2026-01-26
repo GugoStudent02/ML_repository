@@ -19,11 +19,17 @@ Architecture & Learning rates & Optimizer & Window \\
 \label{tab:nnarx_search_space}
 \end{table}
 
-The complexity of the architectures increases with the number of layers and neurons, allowing for a richer representation of the system dynamics but also increasing the risk of overfitting, this is why new layers have less neurons.\\
+The complexity of the architectures increases with the number of layers and neurons, allowing for a richer representation of the system dynamics but also increasing the risk of overfitting, this is why new layers have less neurons.
 
-For each architecture, three learning rates were evaluated: 0.01, 0.001, and 0.0001.\\
+\vspace{1em}
 
-The number of lags for both inputs and outputs varies between 3 and 10, to capture the strongest system dynamic dependencies while introducing more complexity for the first layer.\\
+For each architecture, three learning rates were evaluated: 0.01, 0.001, and 0.0001.
+
+\vspace{1em}
+
+The number of lags for both inputs and outputs varies between 3 and 10, to capture the strongest system dynamic dependencies while introducing more complexity for the first layer.
+
+\vspace{1em}
 
 For this search, a total of 72 configurations are evaluated (3 architectures x 3 learning rates x 2 optimizers x 4 windows).
 
