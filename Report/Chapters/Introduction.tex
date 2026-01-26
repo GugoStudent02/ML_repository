@@ -1,0 +1,21 @@
+\chapter{Introduction}
+
+\section{Dataset Description}
+
+The study of industrial robot dynamics requires \textbf{high-quality datasets} that capture the complex nonlinear behavior of robotic manipulators under real operational conditions. In this report, we consider a benchmark dataset for the KUKA KR300 R2500 ultra SE industrial robot, a six-joint manipulator with a nominal payload of 300\,kg, a total weight of 1120\,kg, and a reach of 2500\,mm. The dataset encompasses twelve state variables, representing the angle and applied torque of each joint, and includes detailed measurements that account for nonlinearities such as joint backlash, pose-dependent inertia, gravitational and hydraulic forces, centripetal and Coriolis effects, and temperature-dependent friction. \\
+
+The dataset is structured to support \textbf{black-box identification} of both forward and inverse robot dynamics This allows for systematic testing of modeling approaches under realistic operational conditions, providing a valuable resource for research in robot system identification and control.
+
+\section{Optimization Algorithms}
+
+The optimization algorithms used for training the models are \textbf{ADAM} and \textbf{SGD (Stochastic Gradient Descent)} with a momentum term. The momentum term helps the weights avoid large oscillations during training, improving convergence speed and stability, and it is set to 0.9 for all the models trained. ADAM combines the benefits of momentum and adaptive learning rates, adjusting the step size individually for each parameter based on first and second moments of the gradients, which typically results in faster convergence and better handling of sparse or noisy gradients.
+
+\section{Loss Function}
+
+The loss function used in all model trainings was the \textbf{Mean Squared Error (MSE)}:
+
+\[
+MSE = \frac{1}{N} \sum_{i=1}^{N} \| y_i - \hat{y}_i \|^2
+\]
+
+This function penalizes larger errors more strongly and is differentiable, making it suitable for gradient-based optimization. Minimizing MSE ensures the model closely reproduces the true system outputs over all time steps, which is critical for stable closed-loop predictions.

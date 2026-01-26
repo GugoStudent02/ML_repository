@@ -1,66 +1,67 @@
-In this section, we evaluate the performance of the selected NNARX model based on three key criteria: simulation accuracy, training time, and model complexity. The number of epochs for training is fixed at 20 for all configurations to ensure a fair comparison.
+In this section, we evaluate the performance of the top NNARX models for each algorithm based on three key criteria: simulation accuracy, training time, and model complexity. The number of epochs for training is fixed at 20 for all configurations to ensure a fair comparison, since the amount of data is huge we want to avoid overfitting, this is why we fixed the number of epochs to such a low value.
+
+The first model optimized with ADAM and the first model optimized with SGD will be evaluated, based on the test loss value.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{c c c c c}
+\hline
+\# Layers & Units per Layer & L.R. & Win. & Opt.\\
+\hline
+2 & [256, 128] & $10^{-3}$ & 7 & ADAM \\
+2 & [256, 128] & $10^{-2}$ & 3 & SGD\\
+\hline
+\end{tabular}
+\caption{Top-performing NNARX configurations.}
+\label{tab:nnarx_top_models}
+\end{table}
 
 \subsection{Training time}
 
-\begin{table}[ht]
-\centering
-\begin{tabular}{l c}
-\hline
-\textbf{Model architecture} & \textbf{Total training time [s]} \\
-\hline
-2 layers (256, 128) & 12.85 \\
-3 layers (256, 128, 64) & 18.50 \\
-4 layers (256, 128, 64, 32) & 21.48 \\
-\hline
-\end{tabular}
-\caption{Total training time for the NNARX models with increasing architectural complexity.}
-\label{tab:training_time}
-\end{table}
+Model training times are as follows:
 
-The best training time is achieved by the model with 2 hidden layers, as shown in Table \Ref{tab:training_time}. As expected, the training time increases with the complexity of the architecture due to the larger number of parameters that need to be optimized during training.
+12.86 seconds for the best ADAM optimized NNARX model;
+
+11.90 seconds for the best SGD optimized NNARX model.
 
 \subsection{Simulation accuracy}
 
-\begin{figure}
-    \centering
-    \includegraphics[width=1.0\textwidth]{Images/NNARX_Images/image_3.png}
-    \caption{NNARX model simulation results on the test set for the best configuration (2 layers, 256 and 128 neurons, learning rate 0.001, window size 5). The plots compare the true outputs with the model's predictions over time for all six output dimensions.}
-    \label{fig:nnarx_simulation}
+Model Closed-Loop MSE based on raw data:
+
+$\infty$ achieved by the best ADAM optimized NNARX model;
+
+$\infty$ achieved by the best SGD optimized NNARX model.\\
+
+The Figures \Ref{fig:figure1sgdnnarx} and \Ref{fig:figure1adamnnarx} illustrate the closed-loop simulation results for both the best ADAM and SGD optimized LSTM models. The plots compare the predicted outputs against the actual system outputs over the simulation period, highlighting the models' ability to capture system dynamics, which is really bad in closed-loop, since all the results diverge. This is because the error accumulates by costruction for NNARX model over predictions in closed-loop.
+
+\begin{figure}[ht!]
+   \centering
+   \begin{subfigure}[b]{1.0\textwidth}
+       \centering
+       \includegraphics[width=\textwidth]{Images/NNARX_Images/image_1_sgd.png}
+       \caption{Best SGD optimized NNARX model in closed-loop simulation}
+       \label{fig:figure1sgdnnarx}
+   \end{subfigure}
+   \vfill
+   \begin{subfigure}[b]{1.0\textwidth}
+       \centering
+       \includegraphics[width=\textwidth]{Images/NNARX_Images/image_1_adam.png}
+       \caption{Best ADAM optimized NNARX model in closed-loop simulation}
+       \label{fig:figure1adamnnarx}
+   \end{subfigure}
+   \hfill
 \end{figure}
-
-\begin{table}[ht]
-\centering
-\begin{tabular}{l c}
-\hline
-\textbf{Model architecture} & \textbf{Closed-Loop MSE} \\
-\hline
-2 layers (256, 128) & $3.13 \cdot 10^{76}$ \\
-3 layers (256, 128, 64) & NaN \\
-4 layers (256, 128, 64, 32) & NaN \\
-\hline
-\end{tabular}
-\caption{Closed-loop simulation MSE for NNARX models. Extremely high or NaN values indicate divergence in long-term predictions.}
-\label{tab:nnarx_cl_mse}
-\end{table}
-
-
-From the simulations it is clear that NNARX model is not suitable to simulate systems with long-term dependencies, as the error accumulates over time. We can see from Table \Ref{tab:nnarx_cl_mse} that only the model with 2 hidden layers was able to complete the closed-loop simulation, but with an extremely high MSE, while the other two models diverged completely, resulting in NaN values. Figure \Ref{fig:nnarx_simulation} shows the simulation results of the best model configuration on the test set, where it is evident that the predictions deviate significantly from the true outputs over time.
 
 \subsection{Model complexity}
 
-\begin{table}[ht]
-\centering
-\begin{tabular}{l c c}
-\hline
-Model architecture & Total parameters & FLOPS \\
-\hline
-2 layers (256, 128) & 49,286 & 100,108 \\
-3 layers (256, 128, 64) & 57,158 & 116,108 \\
-4 layers (256, 128, 64, 32) & 59,046 & 120,012 \\
-\hline
-\end{tabular}
-\caption{Number of trainable parameters for the NNARX models with different hidden layer configurations.}
-\label{tab:nnarx_parameters}
-\end{table}
+The best ADAM optimized NNARX model has the following complexity metrics:
 
-The model complexity, measured by the number of trainable parameters, increases with the number of hidden layers and neurons, as shown in Table \Ref{tab:nnarx_parameters}. The model with 2 hidden layers has the fewest parameters, making it less prone to overfitting and more efficient for deployment in resource-constrained environments.
+total parameters: 55430
+
+flops per timestep: 112396\\
+
+The best SGD optimized NNARX model has the following complexity metrics:
+
+total parameters: 43142
+
+flops per timestep: 87820

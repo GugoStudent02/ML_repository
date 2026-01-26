@@ -6,10 +6,6 @@ y(t) = F\big(y(t-1), y(t-2), \dots, y(t-n_y), u(t-1), u(t-2), \dots, u(t-n_u)\bi
 
 where \(y(t)\) denotes the system output, \(u(t)\) represents the exogenous input, \(n_y\) and \(n_u\) are the maximum lags for outputs and inputs respectively, \(F(\cdot)\) is a nonlinear mapping and \(e(t)\) is a disturbance term.
 
-\subsection{Optimization Algorithms}
-
-The optimization algorithms used for training the models are \textbf{ADAM} and \textbf{SGD (Stochastic Gradient Descent)} with a momentum term. The momentum term helps the weights avoid large oscillations during training, improving convergence speed and stability, and it is set to 0.9 for all the models trained. ADAM combines the benefits of momentum and adaptive learning rates, adjusting the step size individually for each parameter based on first and second moments of the gradients, which typically results in faster convergence and better handling of sparse or noisy gradients.
-
 \subsection{Data Loaders Organization}
 
 The data loading procedure prevents statistical leakage between training, validation, and test sets. The forward identification dataset, consisting of multivariate time series for inputs and outputs, is converted into supervised learning samples using a \textbf{sliding window} approach, where a fixed history of past inputs and outputs is combined into feature vectors and the current output forms the target. The windowed training data are split into training and validation subsets, and \textbf{normalization statistics} are computed from the training samples and applied consistently to all sets. Finally, PyTorch \texttt{DataLoader} objects provide batched access, with the training loader shuffling samples while validation and test loaders preserve the sequence order.

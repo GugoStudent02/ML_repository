@@ -1,10 +1,8 @@
-To identify the best NNARX model, the process involves exploring combinations of structural and training parameters. Initially, the focus is on selecting key hyperparameters that define the neural network architecture: the number of neurons per hidden layer, the number of hidden layers, and the learning rate. These directly influence the model's capacity to capture nonlinear dynamics and its convergence behavior during training.\\
+To identify the best NNARX model, the process involves exploring combinations of structural and training parameters. Evaluating different configurations across these parameters allows identification of the combination that best approximates the true system behavior while balancing complexity and generalization.
 
-After establishing suitable values for these primary hyperparameters, attention shifts to the number of lags included in the model, which determines how much past information the network uses to predict the output. Evaluating different configurations across these parameters allows identification of the combination that best approximates the true system behavior while balancing complexity and generalization.
+\subsection{Configuration Selection Algorithm}
 
-\subsection{Structural Selection Algoritm}
-
-The architectures defined by the number of hidden layers and the number of neurons in each layer, were specifically:  
+The configuartion grid is reported in \Ref{tab:nnarx_search_space}.
 
 \begin{table}[ht]
 \centering
@@ -12,12 +10,12 @@ The architectures defined by the number of hidden layers and the number of neuro
 \hline
 Architecture & Learning rates & Optimizer & Window \\
 \hline
-2 layers (256, 128) & 1e-2, 1e-3, 1e-4 & ADAM, SGD & 5 \\
-3 layers (256, 128, 64) & 1e-2, 1e-3, 1e-4 & ADAM, SGD & 5 \\
-4 layers (256, 128, 64, 32) & 1e-2, 1e-3, 1e-4 & ADAM, SGD & 5 \\
+2 layers (256, 128) & 1e-2, 1e-3, 1e-4 & ADAM, SGD & 3, 5, 7, 10 \\
+3 layers (256, 128, 64) & 1e-2, 1e-3, 1e-4 & ADAM, SGD & 3, 5, 7, 10 \\
+4 layers (256, 128, 64, 32) & 1e-2, 1e-3, 1e-4 & ADAM, SGD & 3, 5, 7, 10 \\
 \hline
 \end{tabular}
-\caption{NNARX hyperparameter search space, including network architectures, learning rates, optimization algorithms, and window sizes.}
+\caption{NNARX hyperparameter search space.}
 \label{tab:nnarx_search_space}
 \end{table}
 
@@ -25,104 +23,74 @@ The complexity of the architectures increases with the number of layers and neur
 
 For each architecture, three learning rates were evaluated: 0.01, 0.001, and 0.0001.\\
 
-The number of lags for both inputs and outputs was initially set to 5 during this phase of hyperparameter selection, which seems reasonable to capture the system dynamics without introducing excessive complexity.\\
+The number of lags for both inputs and outputs varies between 3 and 10, to capture the strongest system dynamic dependencies while introducing more complexity for the first layer.\\
 
-For this algorithm, a total of 18 configurations were evaluated (3 architectures x 3 learning rates x 2 optimizers).
+For this search, a total of 72 configurations are evaluated (3 architectures x 3 learning rates x 2 optimizers x 4 windows).
 
-\subsection{Structural Selection Results}
+\subsection{Configuration Selection Results}
 
-\begin{figure}[ht!]
-    \centering
-    \begin{subfigure}[b]{0.45\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{Images/NNARX_Images/image_1A.png}
-        \caption{SGD optimization}
-        \label{fig:figure1A}
-    \end{subfigure}
-    \hfill
-    \begin{subfigure}[b]{0.45\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{Images/NNARX_Images/image_1B.png}
-        \caption{ADAM optimization}
-        \label{fig:figure1B}
-    \end{subfigure}
-    \hfill
-\end{figure}
+% \begin{figure}[ht!]
+%     \centering
+%     \begin{subfigure}[b]{0.45\textwidth}
+%         \centering
+%         \includegraphics[width=\textwidth]{Images/NNARX_Images/image_1A.png}
+%         \caption{SGD optimization}
+%         \label{fig:figure1A}
+%     \end{subfigure}
+%     \hfill
+%     \begin{subfigure}[b]{0.45\textwidth}
+%         \centering
+%         \includegraphics[width=\textwidth]{Images/NNARX_Images/image_1B.png}
+%         \caption{ADAM optimization}
+%         \label{fig:figure1B}
+%     \end{subfigure}
+%     \hfill
+% \end{figure}
 
 Any architecture was trained for 10 epochs, and the validation loss (which reflects the model's generalization performance) was recorded at each epoch to monitor performance over time.
 
-As we can see in the following table and in Figure \Ref{fig:figure1A} and \Ref{fig:figure1B} the best model configutions are the following:
+\begin{table}[ht]
+\centering
+\begin{tabular}{l c c c c c c}
+\hline
+Rank & \# Layers & Units per Layer & L.R. & Win. & Opt. & Val. loss \\
+\hline
+Top 1 & 2 & [256, 128] & $10^{-3}$ & 7 & ADAM & 0.000751 \\
+Top 2 & 4 & [256, 128, 64, 32] & $10^{-3}$ & 5 & ADAM & 0.000738 \\
+Top 3 & 3 & [256, 128, 64] & $10^{-3}$ & 5 & ADAM & 0.000628 \\
+\hline
+Top 1 & 3 & [256, 128, 64] & $10^{-2}$ & 3 & SGD & 0.002563 \\
+Top 2 & 2 & [256, 128] & $10^{-2}$ & 3 & SGD & 0.002607 \\
+Top 3 & 4 & [256, 128, 64, 32] & $10^{-2}$ & 3 & SGD & 0.002632 \\
+\hline
+\end{tabular}
+\caption{Top-performing NNARX configurations ranked by final validation loss}
+\label{tab:nnarx_top_results}
+\end{table}
+
+The configurations mentioned above consistently demonstrated lower validation losses compared to other combinations, indicating their superior ability to generalize from the training data to unseen data for prediction task.
+
+\subsection{Final Model Selection}
+
+Based on the comprehensive hyperparameter exploration, six NNARX configurations were selected for final evaluation on the test set, reported in Table \Ref{tab:nnarx_top_results_final}.
 
 \begin{table}[ht]
 \centering
-\begin{tabular}{l c c c}
+\begin{tabular}{l c c c c c c}
 \hline
-Architecture & Hidden layers & Learning rate & Optimizer \\
+Rank & \# Layers & Units per Layer & L.R. & Win. & Opt. & Test loss \\
 \hline
-2 layers & 256, 128 & 0.001 & Adam \\
-3 layers & 256, 128, 64 & 0.001 & Adam \\
-4 layers & 256, 128, 64, 32 & 0.001 & Adam \\
+Top 1 & 2 & [256, 128] & $10^{-3}$ & 7 & ADAM & 0.007480 \\
+Top 2 & 3 & [256, 128, 64] & $10^{-3}$ & 5 & ADAM & 0.007740 \\
+Top 3 & 4 & [256, 128, 64, 32] & $10^{-3}$ & 5 & ADAM & 0.009159 \\
+\hline
+Top 1 & 2 & [256, 128] & $10^{-2}$ & 3 & SGD & 0.015382 \\
+Top 2 & 4 & [256, 128, 64, 32] & $10^{-2}$ & 3 & SGD & 6.016132 \\
+Top 3 & 3 & [256, 128, 64] & $10^{-2}$ & 3 & SGD & 0.016231 \\
 \hline
 \end{tabular}
-\caption{Best NNARX architectures, including hidden layer configuration, learning rate, and optimization algorithm.}
-\label{tab:nnarx_architectures}
+\caption{Top-performing LSTM configurations ranked by test loss.}
+\label{tab:nnarx_top_results_final}
 \end{table}
 
-The configurations mentioned above consistently demonstrated lower validation losses compared to other combinations, indicating their superior ability to generalize from the training data to unseen data.
-
-\subsection{Window Selection Algorithm}
-
-After identifying the best dominant hyperparameter configurations, the next step involved selecting the best number of system states (lags) to include in the NNARX model.\\
-
-The considered lag configurations were 3, 5, and 10 for both inputs and outputs. These values were chosen to explore short-term strong dependecies or more extended histories dependecies.\\
-
-The three best model configurations identified in the previous section were retrained using each of the lag settings. The training process was consistent with the earlier phase, ensuring comparability of results.
-
-\subsection{Window Selection Results}
-
-The results are shown in Figure \Ref{fig:figure5}.
-
-\begin{figure}[ht!]
-    \centering
-    \begin{subfigure}[b]{0.32\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{Images/NNARX_Images/image_2A.png}
-        \caption{Window = 3}
-        \label{fig:window3}
-    \end{subfigure}
-    \hfill
-    \begin{subfigure}[b]{0.32\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{Images/NNARX_Images/image_2B.png}
-        \caption{Window = 5}
-        \label{fig:window5}
-    \end{subfigure}
-    \hfill
-    \begin{subfigure}[b]{0.32\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{Images/NNARX_Images/image_2C.png}
-        \caption{Window = 10}
-        \label{fig:window10}
-    \end{subfigure}
-    \caption{Validation loss for NNARX configurations over epochs for different window sizes.}
-    \label{fig:figure5}
-\end{figure}
-
-Overall, the model with 2 layers and a learning rate of 0.001 seems to achieve the lowest validation loss when using any possible window size. However, computing the tests on the test set, 5 lags achieved the lowest test loss across all the models, as shown in Table \Ref{tab:test_mse_all_configs}.
-
-\begin{table}[ht!]
-    \centering
-    \begin{tabular}{l c c c}
-        \hline
-        Window Size & Config 2 Lay & Config 3 Lay & Config 4 Lay \\
-        \hline
-        3  & 0.007188 & 0.006785 & 0.007822 \\
-        5  & 0.004655 & 0.004943 & 0.006216 \\
-        10 & 0.006831 & 0.007364 & 0.007463 \\
-        \hline
-    \end{tabular}
-    \caption{Test MSE for different NNARX configurations across multiple window sizes.}
-    \label{tab:test_mse_all_configs}
-\end{table}
-
-As we can see from Table \Ref{tab:test_mse_all_configs}, the window hyperparameter is not a dominant factor in the model performance compared to the architecture and learning rate.
+It is evident that for the prediction task, the ADAM optimizer significantly outperforms SGD, achieving lower test losses across all selected configurations.
